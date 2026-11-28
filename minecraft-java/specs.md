@@ -4,7 +4,7 @@
 
 - **Game**: Minecraft: Java Edition
 - **Module Slug**: `minecraft-java`
-- **Version**: 2.13.0 (minimum Gameplane 0.5.0)
+- **Version**: 2.13.1 (minimum Gameplane 0.5.0)
 - **Role**: GameTemplate for Minecraft Java servers, backed by the community `itzg/minecraft-server` image.
 
 ---
@@ -47,6 +47,7 @@ The Mods tab and the Modpacks tab read the same provider list.
 
 - `TYPE=FTBA`, `FTB_MODPACK_ID`, pinned by `FTB_MODPACK_VERSION_ID`.
 - Keyless. Modpacks only.
+- `installMarkers: [.ftb-installed]`: the image skips the install when this file matches the pinned pack and never checks the mods folder. Gameplane (releases after 0.5.0) deletes the file before a start when the mods folder is empty, so the pack installs again after a removal or a server version change. Older Gameplane versions ignore the field.
 
 ### Modrinth provider
 

@@ -23,7 +23,7 @@ spec:
   displayName: Minecraft (Java Edition)
   game: minecraft-java
   # Kept in lockstep with module.yaml's bundle version from 2.5.0 onward.
-  version: 2.13.0
+  version: 2.13.1
   categories: [Sandbox, Survival, Building, Modded, Creative]
   # Brand color the dashboard tints this game's icon/accents with.
   accentColor: "#5b9a3e"
@@ -773,6 +773,11 @@ spec:
             modpacks:
               refEnv: FTB_MODPACK_ID
               versionEnv: FTB_MODPACK_VERSION_ID
+              # The image skips the install when this file matches the pinned
+              # pack, without checking the mods folder. Gameplane deletes it
+              # when the mods folder is empty, so the pack installs again
+              # after a removal or a server version change.
+              installMarkers: [.ftb-installed]
               env:
                 - { name: TYPE, value: FTBA }
           - provider: hangar

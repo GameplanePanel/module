@@ -639,6 +639,22 @@
                                 "maxItems": 16,
                                 "type": "array"
                               },
+                              "installMarkers": {
+                                "description": "InstallMarkers lists files, relative to the data mount, in which the\nimage records a finished pack install without checking that the mods\nare still there (e.g. \".ftb-installed\"). Before each start with this\nprovider's pack applied, the operator deletes them when the active\nloader's mods mount is empty, so the image installs the pack again.\nOmit for images that check the installed files themselves.",
+                                "items": {
+                                  "maxLength": 128,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "maxItems": 4,
+                                "type": "array",
+                                "x-kubernetes-validations": [
+                                  {
+                                    "message": "installMarkers entries must be relative to the data mount and must not contain '..'",
+                                    "rule": "self.all(p, !p.startsWith('/') && !p.contains('..'))"
+                                  }
+                                ]
+                              },
                               "missingFilesPath": {
                                 "description": "MissingFilesPath is the file, relative to the data mount, where the\nimage lists files that need a manual download\n(e.g. \"MODS_NEED_DOWNLOAD.txt\").",
                                 "maxLength": 128,
@@ -2148,7 +2164,7 @@
           "type": "object"
         },
         "sentinelIsolation": {
-          "description": "SentinelIsolation restricts a wake sentinel to its own server's advertised\nports. Templates opt in after module connectivity validation; absent or\nfalse retains the legacy namespace-wide sentinel allowances.",
+          "description": "SentinelIsolation restricts a wake sentinel to its own server's advertised\nports. A template that advertises any port gets this by default (a\nrunning server takes it at its next start); true applies it at once and\nrequires an advertised port. Only a template with no advertised port\nkeeps the legacy namespace-wide sentinel allowances.",
           "type": "boolean"
         },
         "storage": {
