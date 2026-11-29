@@ -45,6 +45,12 @@ Changing the pinned version is a server update, and Gameplane adopts packs
 that were installed before version pinning existed. FTB packs are modpacks
 only and do not appear in the Mods tab.
 
+Since 2.13.1, an FTB pack whose mods folder is empty is installed again on the
+next start (for example after removing the pack and installing the same
+version, or after changing the server version). This needs a Gameplane release
+after 0.5.0; older versions need `FTB_FORCE_REINSTALL=true` set once in the
+server's environment.
+
 Each provider pins its pack by version: CurseForge by file ID
 (`CF_FILE_ID`), Modrinth by version ID (`MODRINTH_VERSION`) and FTB by
 version ID (`FTB_MODPACK_VERSION_ID`).
