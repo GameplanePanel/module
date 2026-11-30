@@ -1,0 +1,19 @@
+# Dependabot version updates for the game modules repository.
+# Only the workflow actions are tracked here: game images are pinned by digest
+# and refreshed by the `refresh image pins` workflow, and `.devcontainer/` is a
+# generated copy from GameplanePanel/Gameplane.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
