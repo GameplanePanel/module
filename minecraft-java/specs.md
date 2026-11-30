@@ -4,7 +4,7 @@
 
 - **Game**: Minecraft: Java Edition
 - **Module Slug**: `minecraft-java`
-- **Version**: 2.13.1 (minimum Gameplane 0.5.0)
+- **Version**: 2.14.0 (minimum Gameplane 0.5.0)
 - **Role**: GameTemplate for Minecraft Java servers, backed by the community `itzg/minecraft-server` image.
 
 ---
@@ -22,6 +22,8 @@
 |---|---|---|---|---|
 | `game` | 25565 | TCP | yes | Game traffic |
 | `rcon` | 25575 | TCP | no | Agent console, moderation, backup quiesce, metrics (pod network only) |
+
+- `srv: [{service: minecraft, protocol: tcp, port: game}]`: Gameplane (releases after 0.5.0, with DNS publishing enabled) publishes `_minecraft._tcp.<hostname>` for a server with a DNS hostname, so Minecraft Java clients join with the bare hostname. Older Gameplane versions ignore the field.
 
 ---
 

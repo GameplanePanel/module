@@ -5,7 +5,7 @@
 | Setting | Value |
 | --- | --- |
 | Module, template and game ID | `minecraft-proxy` |
-| Module and template version | `1.0.0` |
+| Module and template version | `1.1.0` |
 | Minimum Gameplane version | `0.4.1` |
 | Image | `itzg/mc-proxy:2026.11.1-java25@sha256:8efdaa9d990f4c509f21b7ced003dd959060777784422fd72fdd537d613c1813` |
 | Linux architectures | `amd64`, `arm64` |
@@ -61,6 +61,10 @@ links at the data root when absent. These resolve under
 - The public port is `game` on TCP 25565. Startup, readiness and liveness use
   `/usr/bin/health.sh` with `SERVER_PORT=25565`. The startup probe budgets
   60 attempts at 10-second intervals for installation and startup.
+- `srv: [{service: minecraft, protocol: tcp, port: game}]` declares
+  `_minecraft._tcp.<hostname>` for the public port. Gameplane releases after
+  0.5.0 publish it for a proxy with a DNS hostname when DNS publishing is
+  enabled. Older Gameplane versions ignore the field.
 - The internal `rcon` port is TCP 25575 and uses the Source RCON protocol.
   Gameplane injects `RCON_PASSWORD` from its generated Secret and the
   upstream launcher enables the appropriate RCON plugin. Lifecycle stop
