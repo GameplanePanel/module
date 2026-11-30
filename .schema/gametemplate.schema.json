@@ -2167,6 +2167,63 @@
           "description": "SentinelIsolation restricts a wake sentinel to its own server's advertised\nports. A template that advertises any port gets this by default (a\nrunning server takes it at its next start); true applies it at once and\nrequires an advertised port. Only a template with no advertised port\nkeeps the legacy namespace-wide sentinel allowances.",
           "type": "boolean"
         },
+        "srv": {
+          "description": "SRV declares DNS SRV records Gameplane publishes for servers of this\ntemplate (spec 046). Each entry points at an advertised port, and a\n(service, protocol) pair appears at most once. The port reference is\nnot checked at admission (a rule over spec.ports exceeds the CRD's\nvalidation cost budget): gp-module validate rejects it, and the\noperator publishes no SRV record for an entry whose port is missing or\nnot advertised, with the reason in the server's status.dns.",
+          "items": {
+            "description": "GameTemplateSRV declares one DNS SRV record for a template port.",
+            "properties": {
+              "port": {
+                "description": "Port is the name of an advertised spec.ports entry with the same\nprotocol. The CRD does not check the reference: the operator skips an\nentry that names no advertised port, or a port of the other protocol,\nand reports why in the server's status.dns.reason.",
+                "maxLength": 63,
+                "minLength": 1,
+                "type": "string"
+              },
+              "priority": {
+                "default": 0,
+                "description": "Priority is the SRV priority.",
+                "format": "int32",
+                "maximum": 65535,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "protocol": {
+                "description": "Protocol is the transport the SRV record names (_service._protocol).",
+                "enum": [
+                  "tcp",
+                  "udp"
+                ],
+                "type": "string"
+              },
+              "service": {
+                "description": "Service is the RFC 6335 service name without the leading underscore\n(for example \"minecraft\"). It needs at least one letter and no two\nhyphens in a row; the operator skips an entry that breaks either rule.",
+                "maxLength": 15,
+                "pattern": "^[a-z0-9]([a-z0-9-]{0,13}[a-z0-9])?$",
+                "type": "string"
+              },
+              "weight": {
+                "default": 0,
+                "description": "Weight is the SRV weight.",
+                "format": "int32",
+                "maximum": 65535,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "port",
+              "protocol",
+              "service"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "service",
+            "protocol"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
         "storage": {
           "description": "Storage describes the default persistent storage layout.",
           "properties": {

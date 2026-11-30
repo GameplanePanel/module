@@ -14,12 +14,26 @@ module requires Gameplane 0.4.1 or later.
 3. Expose the proxy's `game` port (TCP 25565) to players. Keep TCP 25575
    private for RCON and restrict the backend game ports to the proxy.
 
+Since 1.1.0, the template declares the SRV record
+`_minecraft._tcp.<hostname>` for the `game` port. When DNS publishing is
+enabled in Gameplane and the proxy has a DNS hostname, Gameplane publishes
+the record, and players join with the bare hostname whatever port the proxy
+is published on. Minecraft Java clients look up this record when the address
+has no port. This needs a Gameplane release after 0.5.0. Older versions
+ignore the declaration, and players type `hostname:port` as before.
+[Minecraft Wiki: SRV record](https://minecraft.wiki/w/Tutorial:Setting_up_a_Java_Edition_server#SRV_record)
+
 For a local install, run this command from the modules repository root with
 the Gameplane CRDs installed and the operator at version 0.4.1 or later.
 
 ```sh
 kubectl apply -f minecraft-proxy/template.yaml
 ```
+
+A GameTemplate CRD from Gameplane 0.5.0 or older has no `spec.srv` field, so
+`kubectl apply` rejects the template there with an unknown field error. Add
+`--validate=ignore` to apply it without the SRV declaration, or upgrade the
+CRDs first.
 
 For Kubernetes manifests, start with the [Velocity sample](samples/velocity.yaml),
 [Waterfall sample](samples/waterfall.yaml), or [BungeeCord sample](samples/bungeecord.yaml).

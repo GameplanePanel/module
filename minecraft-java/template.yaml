@@ -23,7 +23,7 @@ spec:
   displayName: Minecraft (Java Edition)
   game: minecraft-java
   # Kept in lockstep with module.yaml's bundle version from 2.5.0 onward.
-  version: 2.13.1
+  version: 2.14.0
   categories: [Sandbox, Survival, Building, Modded, Creative]
   # Brand color the dashboard tints this game's icon/accents with.
   accentColor: "#5b9a3e"
@@ -67,6 +67,13 @@ spec:
       containerPort: 25575
       protocol: TCP
       advertise: false
+
+  # Minecraft Java clients look up _minecraft._tcp.<hostname>, so a player
+  # joins with the bare hostname whatever port the server is published on.
+  srv:
+    - service: minecraft
+      protocol: tcp
+      port: game
 
   storage:
     size: 10Gi
