@@ -123,6 +123,19 @@ even before the game has started. Once running, the persistent logfile at
 RCON stays inside the pod network — the Gameplane agent uses it for the
 Console tab, player moderation, backup quiesce, and Overview metrics.
 
+### Join by hostname (DNS SRV record)
+
+Since 2.14.0, the template declares the SRV record
+`_minecraft._tcp.<hostname>` for the `game` port. When DNS publishing is
+enabled in Gameplane and the server has a DNS hostname, Gameplane publishes
+the record, and players join with the bare hostname (for example
+`play.example.org`) whatever port the server is published on. Minecraft Java
+clients look up this record when the address has no port.
+[Minecraft Wiki: SRV record](https://minecraft.wiki/w/Tutorial:Setting_up_a_Java_Edition_server#SRV_record)
+
+This needs a Gameplane release after 0.5.0 with DNS publishing enabled. Older
+versions ignore the declaration, and players type `hostname:port` as before.
+
 ## Storage
 
 Default data PVC is 10 GiB mounted at `/data` (override via
