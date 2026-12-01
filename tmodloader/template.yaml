@@ -25,7 +25,7 @@ spec:
     tModLoader dedicated server for modded Terraria. Supports custom `.tmod`
     mods and modpacks with interactive console via container stdin (PTY).
 
-  image: passivelemon/terraria-docker:tmodloader-latest@sha256:3f2d8703421159f1037084bd2c0901a3a63b85a00801cf36f6f928e8b666b44e
+  image: passivelemon/terraria-docker:tmodloader-latest@sha256:49ec72368b1310bc32d50a935e8af736a208419e78fd93cf1dc5366327751b84
 
   env:
     - name: GP_LOADER

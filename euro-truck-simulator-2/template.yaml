@@ -26,7 +26,7 @@ spec:
     1948160) is installed into the `/data` volume at start; the convoy profile
     persists under `/data/profile`.
 
-  image: ghcr.io/gameplanepanel/gameplane/euro-truck-simulator-2:latest@sha256:3296f2b444b1924933256e7e965ab96ba737c514542064db6a634759869e5e6d
+  image: ghcr.io/gameplanepanel/gameplane/euro-truck-simulator-2:latest@sha256:b81d3c451b156a5753d74b82e582686f1867ef5e888b9abf32f6cd14ab4934ab
 
   env:
     - name: GP_DATA_DIR

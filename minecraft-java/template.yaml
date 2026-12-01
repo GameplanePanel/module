@@ -37,7 +37,7 @@ spec:
   # Fallback image when a server selects no version (versions[] is the
   # authoritative source for the wizard). The tag only pins the itzg
   # release / Java runtime — TYPE and VERSION env select the software.
-  image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+  image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
 
   # Start as the image minecraft user to bypass the gosu privilege drop.
   security:
@@ -112,21 +112,21 @@ spec:
     # ── Latest (moving) ────────────────────────────────────────────────
     - id: "latest-paper"
       displayName: "Latest · Paper"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: paper
       env:
         - { name: TYPE, value: PAPER }
         - { name: VERSION, value: LATEST }
     - id: "latest-fabric"
       displayName: "Latest · Fabric"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: fabric
       env:
         - { name: TYPE, value: FABRIC }
         - { name: VERSION, value: LATEST }
     - id: "latest-vanilla"
       displayName: "Latest · Vanilla"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: vanilla
       env:
         - { name: TYPE, value: VANILLA }
@@ -134,7 +134,7 @@ spec:
     # ── 26.3 (year-based numbering, Java 25) ─────────────────────────────
     - id: "26.3-paper"
       displayName: "26.3 · Paper"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: paper
       gameVersion: "26.3"
       env:
@@ -142,7 +142,7 @@ spec:
         - { name: VERSION, value: "26.3" }
     - id: "26.3-purpur"
       displayName: "26.3 · Purpur"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: purpur
       gameVersion: "26.3"
       env:
@@ -150,7 +150,7 @@ spec:
         - { name: VERSION, value: "26.3" }
     - id: "26.3-fabric"
       displayName: "26.3 · Fabric"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: fabric
       gameVersion: "26.3"
       env:
@@ -158,7 +158,7 @@ spec:
         - { name: VERSION, value: "26.3" }
     - id: "26.3-quilt"
       displayName: "26.3 · Quilt"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: quilt
       gameVersion: "26.3"
       env:
@@ -166,7 +166,7 @@ spec:
         - { name: VERSION, value: "26.3" }
     - id: "26.3-forge"
       displayName: "26.3 · Forge"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: forge
       gameVersion: "26.3"
       env:
@@ -174,7 +174,7 @@ spec:
         - { name: VERSION, value: "26.3" }
     - id: "26.3-neoforge"
       displayName: "26.3 · NeoForge"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: neoforge
       gameVersion: "26.3"
       env:
@@ -182,7 +182,7 @@ spec:
         - { name: VERSION, value: "26.3" }
     - id: "26.3-vanilla"
       displayName: "26.3 · Vanilla"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: vanilla
       gameVersion: "26.3"
       env:
@@ -191,7 +191,7 @@ spec:
     # ── 26.2 (Java 25) ───────────────────────────────────────────────────
     - id: "26.2-paper"
       displayName: "26.2 · Paper"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: paper
       gameVersion: "26.2"
       env:
@@ -199,7 +199,7 @@ spec:
         - { name: VERSION, value: "26.2" }
     - id: "26.2-purpur"
       displayName: "26.2 · Purpur"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: purpur
       gameVersion: "26.2"
       env:
@@ -207,7 +207,7 @@ spec:
         - { name: VERSION, value: "26.2" }
     - id: "26.2-fabric"
       displayName: "26.2 · Fabric"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: fabric
       gameVersion: "26.2"
       env:
@@ -215,7 +215,7 @@ spec:
         - { name: VERSION, value: "26.2" }
     - id: "26.2-quilt"
       displayName: "26.2 · Quilt"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: quilt
       gameVersion: "26.2"
       env:
@@ -223,7 +223,7 @@ spec:
         - { name: VERSION, value: "26.2" }
     - id: "26.2-forge"
       displayName: "26.2 · Forge"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: forge
       gameVersion: "26.2"
       env:
@@ -231,7 +231,7 @@ spec:
         - { name: VERSION, value: "26.2" }
     - id: "26.2-neoforge"
       displayName: "26.2 · NeoForge"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: neoforge
       gameVersion: "26.2"
       env:
@@ -239,7 +239,7 @@ spec:
         - { name: VERSION, value: "26.2" }
     - id: "26.2-vanilla"
       displayName: "26.2 · Vanilla"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: vanilla
       gameVersion: "26.2"
       env:
@@ -248,7 +248,7 @@ spec:
     # ── 26.1.2 (Java 25) ─────────────────────────────────────────────────
     - id: "26.1.2-paper"
       displayName: "26.1.2 · Paper"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: paper
       gameVersion: "26.1.2"
       env:
@@ -256,7 +256,7 @@ spec:
         - { name: VERSION, value: "26.1.2" }
     - id: "26.1.2-purpur"
       displayName: "26.1.2 · Purpur"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: purpur
       gameVersion: "26.1.2"
       env:
@@ -264,7 +264,7 @@ spec:
         - { name: VERSION, value: "26.1.2" }
     - id: "26.1.2-fabric"
       displayName: "26.1.2 · Fabric"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: fabric
       gameVersion: "26.1.2"
       env:
@@ -272,7 +272,7 @@ spec:
         - { name: VERSION, value: "26.1.2" }
     - id: "26.1.2-quilt"
       displayName: "26.1.2 · Quilt"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: quilt
       gameVersion: "26.1.2"
       env:
@@ -280,7 +280,7 @@ spec:
         - { name: VERSION, value: "26.1.2" }
     - id: "26.1.2-forge"
       displayName: "26.1.2 · Forge"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: forge
       gameVersion: "26.1.2"
       env:
@@ -288,7 +288,7 @@ spec:
         - { name: VERSION, value: "26.1.2" }
     - id: "26.1.2-neoforge"
       displayName: "26.1.2 · NeoForge"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: neoforge
       gameVersion: "26.1.2"
       env:
@@ -296,7 +296,7 @@ spec:
         - { name: VERSION, value: "26.1.2" }
     - id: "26.1.2-vanilla"
       displayName: "26.1.2 · Vanilla"
-      image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68
+      image: itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
       loader: vanilla
       gameVersion: "26.1.2"
       env:
@@ -305,7 +305,7 @@ spec:
     # ── 1.21.11 (last 1.x release) ───────────────────────────────────────
     - id: "1.21.11-paper"
       displayName: "1.21.11 · Paper"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: paper
       gameVersion: "1.21.11"
       env:
@@ -313,7 +313,7 @@ spec:
         - { name: VERSION, value: "1.21.11" }
     - id: "1.21.11-fabric"
       displayName: "1.21.11 · Fabric"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: fabric
       gameVersion: "1.21.11"
       env:
@@ -321,7 +321,7 @@ spec:
         - { name: VERSION, value: "1.21.11" }
     - id: "1.21.11-forge"
       displayName: "1.21.11 · Forge"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: forge
       gameVersion: "1.21.11"
       env:
@@ -329,7 +329,7 @@ spec:
         - { name: VERSION, value: "1.21.11" }
     - id: "1.21.11-neoforge"
       displayName: "1.21.11 · NeoForge"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: neoforge
       gameVersion: "1.21.11"
       env:
@@ -337,7 +337,7 @@ spec:
         - { name: VERSION, value: "1.21.11" }
     - id: "1.21.11-vanilla"
       displayName: "1.21.11 · Vanilla"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: vanilla
       gameVersion: "1.21.11"
       env:
@@ -346,7 +346,7 @@ spec:
     # ── 1.21.4 ─────────────────────────────────────────────────────────
     - id: "1.21.4-paper"
       displayName: "1.21.4 · Paper"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: paper
       gameVersion: "1.21.4"
       default: true
@@ -355,7 +355,7 @@ spec:
         - { name: VERSION, value: "1.21.4" }
     - id: "1.21.4-purpur"
       displayName: "1.21.4 · Purpur"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: purpur
       gameVersion: "1.21.4"
       env:
@@ -363,7 +363,7 @@ spec:
         - { name: VERSION, value: "1.21.4" }
     - id: "1.21.4-fabric"
       displayName: "1.21.4 · Fabric"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: fabric
       gameVersion: "1.21.4"
       env:
@@ -371,7 +371,7 @@ spec:
         - { name: VERSION, value: "1.21.4" }
     - id: "1.21.4-quilt"
       displayName: "1.21.4 · Quilt"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: quilt
       gameVersion: "1.21.4"
       env:
@@ -379,7 +379,7 @@ spec:
         - { name: VERSION, value: "1.21.4" }
     - id: "1.21.4-forge"
       displayName: "1.21.4 · Forge"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: forge
       gameVersion: "1.21.4"
       env:
@@ -387,7 +387,7 @@ spec:
         - { name: VERSION, value: "1.21.4" }
     - id: "1.21.4-neoforge"
       displayName: "1.21.4 · NeoForge"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: neoforge
       gameVersion: "1.21.4"
       env:
@@ -395,7 +395,7 @@ spec:
         - { name: VERSION, value: "1.21.4" }
     - id: "1.21.4-vanilla"
       displayName: "1.21.4 · Vanilla"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: vanilla
       gameVersion: "1.21.4"
       env:
@@ -404,7 +404,7 @@ spec:
     # ── 1.21.1 (NeoForge LTS line) ─────────────────────────────────────
     - id: "1.21.1-paper"
       displayName: "1.21.1 · Paper"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: paper
       gameVersion: "1.21.1"
       env:
@@ -412,7 +412,7 @@ spec:
         - { name: VERSION, value: "1.21.1" }
     - id: "1.21.1-fabric"
       displayName: "1.21.1 · Fabric"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: fabric
       gameVersion: "1.21.1"
       env:
@@ -420,7 +420,7 @@ spec:
         - { name: VERSION, value: "1.21.1" }
     - id: "1.21.1-neoforge"
       displayName: "1.21.1 · NeoForge"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: neoforge
       gameVersion: "1.21.1"
       env:
@@ -428,7 +428,7 @@ spec:
         - { name: VERSION, value: "1.21.1" }
     - id: "1.21.1-vanilla"
       displayName: "1.21.1 · Vanilla"
-      image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a
+      image: itzg/minecraft-server:java21@sha256:b1d34119a22fdc0b9add9f60d3e4cba3899dc4a7ca0112f46a8414c261272c4e
       loader: vanilla
       gameVersion: "1.21.1"
       env:
@@ -437,7 +437,7 @@ spec:
     # ── 1.20.x ─────────────────────────────────────────────────────────
     - id: "1.20.4-paper"
       displayName: "1.20.4 · Paper"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: paper
       gameVersion: "1.20.4"
       env:
@@ -445,7 +445,7 @@ spec:
         - { name: VERSION, value: "1.20.4" }
     - id: "1.20.4-fabric"
       displayName: "1.20.4 · Fabric"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: fabric
       gameVersion: "1.20.4"
       env:
@@ -453,7 +453,7 @@ spec:
         - { name: VERSION, value: "1.20.4" }
     - id: "1.20.4-forge"
       displayName: "1.20.4 · Forge"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: forge
       gameVersion: "1.20.4"
       env:
@@ -461,7 +461,7 @@ spec:
         - { name: VERSION, value: "1.20.4" }
     - id: "1.20.1-paper"
       displayName: "1.20.1 · Paper"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: paper
       gameVersion: "1.20.1"
       env:
@@ -469,7 +469,7 @@ spec:
         - { name: VERSION, value: "1.20.1" }
     - id: "1.20.1-fabric"
       displayName: "1.20.1 · Fabric"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: fabric
       gameVersion: "1.20.1"
       env:
@@ -477,7 +477,7 @@ spec:
         - { name: VERSION, value: "1.20.1" }
     - id: "1.20.1-forge"
       displayName: "1.20.1 · Forge"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: forge
       gameVersion: "1.20.1"
       env:
@@ -486,7 +486,7 @@ spec:
     # ── 1.19.4 / 1.18.2 (classic modded era) ───────────────────────────
     - id: "1.19.4-paper"
       displayName: "1.19.4 · Paper"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: paper
       gameVersion: "1.19.4"
       env:
@@ -494,7 +494,7 @@ spec:
         - { name: VERSION, value: "1.19.4" }
     - id: "1.19.4-forge"
       displayName: "1.19.4 · Forge"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: forge
       gameVersion: "1.19.4"
       env:
@@ -502,7 +502,7 @@ spec:
         - { name: VERSION, value: "1.19.4" }
     - id: "1.18.2-paper"
       displayName: "1.18.2 · Paper"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: paper
       gameVersion: "1.18.2"
       env:
@@ -510,7 +510,7 @@ spec:
         - { name: VERSION, value: "1.18.2" }
     - id: "1.18.2-forge"
       displayName: "1.18.2 · Forge"
-      image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc
+      image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
       loader: forge
       gameVersion: "1.18.2"
       env:
@@ -519,7 +519,7 @@ spec:
     # ── 1.16.5 (Java 8 era) ────────────────────────────────────────────
     - id: "1.16.5-paper"
       displayName: "1.16.5 · Paper"
-      image: itzg/minecraft-server:java8-multiarch@sha256:d29dddde92fe6811f90d430b10ff6b382121533000992673fb5f8a316cc2e5e6
+      image: itzg/minecraft-server:java8-multiarch@sha256:461d7ffbb5b20da833046bcdaaee18466551cdaa0d989efd7a17aac9e4e16b16
       loader: paper
       gameVersion: "1.16.5"
       env:
@@ -527,7 +527,7 @@ spec:
         - { name: VERSION, value: "1.16.5" }
     - id: "1.16.5-forge"
       displayName: "1.16.5 · Forge"
-      image: itzg/minecraft-server:java8-multiarch@sha256:d29dddde92fe6811f90d430b10ff6b382121533000992673fb5f8a316cc2e5e6
+      image: itzg/minecraft-server:java8-multiarch@sha256:461d7ffbb5b20da833046bcdaaee18466551cdaa0d989efd7a17aac9e4e16b16
       loader: forge
       gameVersion: "1.16.5"
       env:

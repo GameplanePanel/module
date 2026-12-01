@@ -32,7 +32,7 @@ spec:
     `/app/server`, or 1.0 saved data into `/app/server/ShooterGame/Saved`.
     Move cluster transfers to `/cluster`. Old data in either layout blocks startup.
 
-  image: hermsi/ark-server:latest@sha256:ce291990613e76f7019be31b96fe247188ce4957724c913c0e30097042c44bf5
+  image: hermsi/ark-server:latest@sha256:6ec3f0d2771b1ede1699f436cdcb24e8b064cdac04ea26da2a91a06d05d127ae
 
   versions:
     - id: latest

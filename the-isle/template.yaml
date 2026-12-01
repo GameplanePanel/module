@@ -26,12 +26,12 @@ spec:
     the game is installed on the `/data` volume, and saves and server configurations
     persist under `/data/TheIsle/Saved`.
 
-  image: ghcr.io/gameplanepanel/gameplane/the-isle:latest@sha256:229ec85c92f8f722beb0b7c735cfdb5dbe40e6782d537a6c56b32c6baa57d5a8
+  image: ghcr.io/gameplanepanel/gameplane/the-isle:latest@sha256:246b3bad1ef6e3ac3d2819ab0009a7f614c99ddec9cba703a9402c4aa9cc09e3
 
   versions:
     - id: evrima
       displayName: "The Isle (Evrima / UE)"
-      image: ghcr.io/gameplanepanel/gameplane/the-isle:latest@sha256:229ec85c92f8f722beb0b7c735cfdb5dbe40e6782d537a6c56b32c6baa57d5a8
+      image: ghcr.io/gameplanepanel/gameplane/the-isle:latest@sha256:246b3bad1ef6e3ac3d2819ab0009a7f614c99ddec9cba703a9402c4aa9cc09e3
       default: true
 
   security:

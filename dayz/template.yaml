@@ -45,7 +45,7 @@ spec:
     BattlEye targets players by number rather than name, so a button would
     risk hitting the wrong one — moderate in-game instead.
 
-  image: registry.godbleak.dev/godbleak/serverz:latest@sha256:5e8757beae763c862d08a9c08587c35211cda74ce399f7419492d7520adab4fe
+  image: registry.godbleak.dev/godbleak/serverz:latest@sha256:fce59df9e03b6ef4e7e10273181d569b9ee369e8cf7ce402c9380c30908c7e33
 
   versions:
     - id: 2-0-0

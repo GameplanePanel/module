@@ -41,7 +41,7 @@ spec:
 
   # Digest-pinned image; no version catalog needed for this game.
   # Built, published and cosign-signed by Gameplane's images.yaml from images/games/nuclear-option.
-  image: ghcr.io/gameplanepanel/gameplane/nuclear-option@sha256:acaeb3b7f0ab55bf6efe678b74745ed1a437ff97bf6d52cd26844efd28c13ce6
+  image: ghcr.io/gameplanepanel/gameplane/nuclear-option:latest@sha256:cbe31a8e795008457e9dd97d428df54449fca7f94aa2c7a2edade84b1aa379d6
 
   # REQUIRED. The image runs as non-root (uid/gid 10000), so spec.security.runAsUser
   # must be set to match numerically. fsGroup ensures the non-root user can write

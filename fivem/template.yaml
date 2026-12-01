@@ -25,7 +25,7 @@ spec:
     database supervision. Remote console and commands operate via txAdmin's
     REST API.
 
-  image: ghcr.io/gameplanepanel/gameplane/fivem:latest@sha256:4ae111599ac8fc51368091810550f824692bc8cdb646ae28a9f00d1eaa42d6d4
+  image: ghcr.io/gameplanepanel/gameplane/fivem:latest@sha256:dbc6577969c5c9c0d3993a71b07cf7bbee9b5cfb65cdc074acf7413f4e6e11a5
 
   env:
     - name: HOME
