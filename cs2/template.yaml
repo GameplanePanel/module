@@ -23,7 +23,20 @@ metadata:
 spec:
   displayName: Counter-Strike 2
   game: cs2
-  version: 1.1.0
+  version: 1.2.0
+  serverAccess:
+    permissions:
+      - {id: match-status, action: server.view}
+      - {id: pause, action: actions.run, selector: {actionId: pause-match}}
+      - {id: resume, action: actions.run, selector: {actionId: unpause-match}}
+    baseRoleAdditions:
+      - {baseRole: administrator, permissions: [pause, resume]}
+    baseRoleRecommendations:
+      - {baseRole: power-user, permissions: [pause, resume]}
+    roles:
+      - id: match-referee
+        displayName: Match referee
+        permissions: [match-status, pause, resume]
   categories: [Shooter, PvP]
   accentColor: "#f4a900"
   description: |
