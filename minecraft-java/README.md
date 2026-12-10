@@ -20,6 +20,22 @@ image plus the `TYPE`/`VERSION` env that pick the server software, so you
 never set those by hand. To pin an exact image build, set
 `GameServer.spec.image` (Settings → Image override).
 
+### Custom version (2.15.0)
+
+A version that is not in the list, such as `1.7.10`, can be typed in the
+"Custom version" card of the picker (wizard and Settings → Version), with any
+of the loaders: Vanilla, Paper, Purpur, Spigot, Bukkit, Forge, NeoForge,
+Fabric or Quilt. It needs Gameplane with spec 050 (custom game versions); older
+panels ignore the rule. The server stores it as
+`spec.customVersion: {version, loader}` and runs it as if it were a list entry:
+the image is picked by Java version (Java 8 below 1.17, Java 17 below 1.20.5,
+Java 21 below 26, Java 25 from 26; weekly snapshots `YYwNNx` up to 2025 get
+Java 8, 17 or 21 the same way), and the loader's `TYPE` plus `VERSION=<typed
+version>` are set. Gameplane checks only the shape of the version: one that does
+not exist (or a loader that has no build for it) fails when the server starts,
+with itzg's error in the logs. Mods of a custom version live on their own volume
+(`cmods-…`), like the per-loader volumes of list entries.
+
 ## Mod manager
 
 Mods and plugins are managed from the **Mods** tab. Each *(version + loader)*
