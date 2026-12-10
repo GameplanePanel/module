@@ -23,7 +23,7 @@ spec:
   displayName: Minecraft (Java Edition)
   game: minecraft-java
   # Kept in lockstep with module.yaml's bundle version from 2.5.0 onward.
-  version: 2.14.0
+  version: 2.15.0
   categories: [Sandbox, Survival, Building, Modded, Creative]
   # Brand color the dashboard tints this game's icon/accents with.
   accentColor: "#5b9a3e"
@@ -537,6 +537,35 @@ spec:
   # Console commands behind agent features. The agent interprets these at
   # runtime — moderation templates render with .Player/.Reason; the quiesce
   # sequences run around backup snapshots.
+  # Custom game version (Gameplane spec 050): any version the pattern accepts,
+  # typed in the version picker, runs as if it were a catalog entry. The image
+  # is picked by Java range (bound = first version that needs the next Java);
+  # the loader env is followed by VERSION=<typed version>. itzg resolves the
+  # version itself, so a version that does not exist fails at server start.
+  customVersion:
+    displayName: Custom version
+    placeholder: "1.7.10"
+    pattern: '^(1\.[0-9]{1,2}(\.[0-9]{1,2})?(-(pre|rc)-?[0-9]{1,2})?|[2-9][0-9]\.[0-9]{1,2}(\.[0-9]{1,2})?(-(snapshot|pre|rc)-?[0-9]{1,2})?|(1[1-9]|2[0-5])w[0-9]{2}[a-z])$'
+    versionEnv: VERSION
+    loaders:
+      - { loader: vanilla, displayName: Vanilla, env: [{ name: TYPE, value: VANILLA }] }
+      - { loader: paper, displayName: Paper, env: [{ name: TYPE, value: PAPER }] }
+      - { loader: purpur, displayName: Purpur, env: [{ name: TYPE, value: PURPUR }] }
+      - { loader: spigot, displayName: Spigot, env: [{ name: TYPE, value: SPIGOT }] }
+      - { loader: bukkit, displayName: Bukkit, env: [{ name: TYPE, value: BUKKIT }] }
+      - { loader: forge, displayName: Forge, env: [{ name: TYPE, value: FORGE }] }
+      - { loader: neoforge, displayName: NeoForge, env: [{ name: TYPE, value: NEOFORGE }] }
+      - { loader: fabric, displayName: Fabric, env: [{ name: TYPE, value: FABRIC }] }
+      - { loader: quilt, displayName: Quilt, env: [{ name: TYPE, value: QUILT }] }
+    images:
+      - { below: "1.17", image: itzg/minecraft-server:java8-multiarch@sha256:d29dddde92fe6811f90d430b10ff6b382121533000992673fb5f8a316cc2e5e6 }
+      - { below: "1.20.5", image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc }
+      - { below: "26", image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a }
+      - { image: itzg/minecraft-server:java25@sha256:9faa6aefeedd5a883c3ee241653fd1421529bdbafc428d0513e43cae0f2b7d68 }
+    snapshotImages:
+      - { below: "21w19", image: itzg/minecraft-server:java8-multiarch@sha256:d29dddde92fe6811f90d430b10ff6b382121533000992673fb5f8a316cc2e5e6 }
+      - { below: "24w14", image: itzg/minecraft-server:java17@sha256:bc3a9368c380398965b9221838f96c69ad07829ab0610adeacd9af123e6c0dfc }
+      - { image: itzg/minecraft-server:java21@sha256:f71555873bdaa6f4b663563de58678cca334bc51bdfbe548f7958ee9f516cf4a }
   capabilities:
     players:
       kick: "kick {{.Player}}{{if .Reason}} {{.Reason}}{{end}}"
