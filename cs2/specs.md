@@ -11,7 +11,7 @@
 
 ## 2. Container Image & Architecture
 
-- **Base Image**: `joedwards32/cs2:latest@sha256:41b826d6280d1aa9e41c866a6d88cc7f523e027f16c47a313b20c2d7a17f2680`
+- **Base image** is pinned in [`template.yaml`](template.yaml). The default version entry uses `joedwards32/cs2:5.0.1`.
 - **Architecture**: `linux/amd64`
 - **Runtime Model**: Native Source 2 Linux dedicated server binary fetched and updated via SteamCMD.
 - **User & Execution Context**: UID `1000`, GID `1000`, working directory `/home/steam/cs2-dedicated`.
@@ -49,6 +49,7 @@ Declared ports under `spec.ports`:
 - **Console Mode**: `rcon`
 - **Authentication**: Password supplied via `spec.rcon.passwordEnv: CS2_RCONPW`.
 - **Command Support**: Standard Valve Source RCON console commands (e.g., `say`, `mp_restartgame`, `changelevel`, `exec`, `bot_add`, `bot_kick`).
+- **Match referee** (`match-referee`) combines `server.view` with `actions.run` limited to `pause-match` and `unpause-match`. Approval applies the two command additions to Administrator. The Power User recommendation needs a separate decision. The referee role needs an assignment.
 
 ---
 

@@ -33,8 +33,8 @@ from the `<server>-rcon` Secret if you need to `/AdminPassword` in game.
 Graceful stop runs `save` then `shutdown 1` over the REST API, so the
 server never takes a SIGTERM mid-save. Backups snapshot the data volume
 directly (no quiesce — Palworld's `save` is a one-shot flush, not a
-pausable state); freshness therefore rides the server's autosave interval,
-and the "Save world" action forces a flush on demand.
+pausable state). Backup freshness therefore depends on the server's
+autosave interval.
 
 **Players tab** shows who's online (`GET /v1/api/players`). There's no
 kick/ban here, though: the REST API moderates by a player's `userId`
@@ -43,15 +43,22 @@ tab lists, and Gameplane only carries one value through that pipeline — so
 a kick/ban button here would target the wrong (or no) account. Use the
 in-game admin commands, or the REST API directly, for kick/ban.
 
-**Quick actions**: Broadcast message, Save world, and Announce restart
-(counts down, then shuts down cleanly) — see the server detail page's
-Actions panel.
+**Quick actions in the Gameplane v0.7 beta.** This module declares
+Broadcast message, Save world and Announce restart, but none has a
+reviewed mapping for the Actions panel. Use the server's Restart
+control when authorized. The graceful stop sequence above runs as
+part of the lifecycle independently of quick actions.
 
 The Overview and Prometheus expose the dedicated server's frame rate from
 `GET /v1/api/metrics` in frames per second. An observed zero is a valid
 reading. Missing data, failed authentication and stale responses leave the
 numeric series absent. The module sets no universal frame-rate threshold.
 [Palworld REST metrics](https://docs.palworldgame.com/api/rest-api/metrics/)
+
+In the Gameplane v0.7 beta, grant `metrics.view` for `server-fps` to
+show this reading. Keep the bundled extraction rule for FPS alone.
+Palworld returns player counts in the same reply, so other extraction
+rules for the `metrics` command also require `players.count`.
 
 ## Mods (.pak)
 
