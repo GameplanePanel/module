@@ -23,7 +23,7 @@ spec:
   displayName: Minecraft (Java Edition)
   game: minecraft-java
   # Kept in lockstep with module.yaml's bundle version from 2.5.0 onward.
-  version: 2.16.2
+  version: 2.17.0
   categories: [Sandbox, Survival, Building, Modded, Creative]
   # Brand color the dashboard tints this game's icon/accents with.
   accentColor: "#5b9a3e"
@@ -609,10 +609,20 @@ spec:
         # "There are 2 whitelisted player(s): alice, bob" — capture the
         # comma-separated tail; "no whitelisted players" yields no match.
         listRegex: 'whitelisted player[s()]*:\s*(?P<names>.+)$'
+      # The server writes its operators here. Only the name and the UUID leave
+      # the server, never the permission level.
+      operators: { file: ops.json, nameKey: name, idKey: uuid }
     quiesce:
       quiesce: ["save-off", "save-all flush"]
       unquiesce: ["save-on"]
       failurePattern: "saving failed"
+      # The replies of a vanilla server in English (commands.save.*). A backup
+      # pauses saving only because each command has one. RCON can join the two
+      # flush messages without a separator.
+      replies:
+        - { command: "save-off", pattern: 'Automatic saving is now disabled|Saving is already turned off' }
+        - { command: "save-all flush", pattern: '(Saving the game \(this may take a moment!\)\s*)?Saved the game' }
+        - { command: "save-on", pattern: 'Automatic saving is now enabled|Saving is already turned on' }
     # Graceful stop: the operator issues these over RCON, waits for the
     # server to save and go down, then scales the pod to zero — so a SIGTERM
     # never interrupts an in-progress world save.
@@ -808,6 +818,9 @@ spec:
             # boot. One modpack per server.
             modpacks:
               refEnv: MODRINTH_MODPACK
+              # Packs bring their own mod loader, so the plugin servers and
+              # vanilla cannot run them.
+              loaders: [fabric, forge, neoforge, quilt]
               versionEnv: MODRINTH_VERSION
               # The image records the installed version here; Gameplane reads it
               # to adopt packs installed before version pinning existed.
@@ -824,6 +837,7 @@ spec:
             # which Gameplane passes as CF_API_KEY from a server-owned Secret.
             modpacks:
               refEnv: CF_SLUG
+              loaders: [fabric, forge, neoforge, quilt]
               versionEnv: CF_FILE_ID
               apiKeyEnv: CF_API_KEY
               needsKeyImageTags: [java8-multiarch, java8]
@@ -836,6 +850,7 @@ spec:
             modpacksOnly: true
             modpacks:
               refEnv: FTB_MODPACK_ID
+              loaders: [fabric, forge, neoforge, quilt]
               versionEnv: FTB_MODPACK_VERSION_ID
               # The image skips the install when this file matches the pinned
               # pack, without checking the mods folder. Gameplane deletes it
@@ -868,6 +883,14 @@ spec:
 
   # TYPE and VERSION are driven by the versions[] picker above, so they are
   # NOT config fields here (avoids asking twice / double-binding).
+  # The env vars the itzg launcher turns into Java heap and startup options.
+  jvm:
+    initialHeapEnv: INIT_MEMORY
+    maximumHeapEnv: MAX_MEMORY
+    heapEnv: MEMORY
+    defaultHeap: 1G
+    optionEnvs: [JVM_OPTS, JVM_XX_OPTS, USE_AIKAR_FLAGS]
+
   configSchema:
     - name: DIFFICULTY
       displayName: Difficulty

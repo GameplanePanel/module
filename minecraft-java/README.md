@@ -139,6 +139,13 @@ even before the game has started. Once running, the persistent logfile at
 RCON stays inside the pod network — the Gameplane agent uses it for the
 Console tab, player moderation, backup quiesce, and Overview metrics.
 
+Since 2.17.0 (Gameplane 0.7 or later) the template itself declares what
+Gameplane used to know only for this game: the server replies that prove
+saving is paused during a backup, the Java memory settings, the loaders that
+can run modpacks, and `ops.json` as the operator list. Nothing changes for a
+server. A plugin or language pack that changes the replies of `save-off`,
+`save-all flush` or `save-on` makes a backup with paused saving fail, as before.
+
 ### Join by hostname (DNS SRV record)
 
 Since 2.14.0, the template declares the SRV record
