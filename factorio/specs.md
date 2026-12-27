@@ -47,6 +47,7 @@ Declared ports under `spec.ports`:
 - **Console Mode**: `pty` (attaches to container stdin for direct command execution; RCON port available for operator automation)
 - **Authentication**: `config/rconpw` file on storage volume.
 - **Command Support**: In-game moderation (`/kick`, `/ban`, `/unban`, `/mute`), manual saving (`/save`).
+- **Delegated Kick in the v0.7 beta.** The installed `kick-player` action uses the exact player and reason parameters. A primary panel administrator can publish it individually. The caller needs that grant, server view, Kick and roster access. Verify the online target with `/players online`. The template has no ban list mapping for delegated Ban or Unban. See the [console and access instructions](README.md#console-and-rcon).
 
 ---
 

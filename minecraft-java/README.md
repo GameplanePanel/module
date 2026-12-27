@@ -139,6 +139,13 @@ even before the game has started. Once running, the persistent logfile at
 RCON stays inside the pod network — the Gameplane agent uses it for the
 Console tab, player moderation, backup quiesce, and Overview metrics.
 
+In the Gameplane v0.7 beta, grant `metrics.view` separately for the
+Overview readings you want to share. To show `difficulty` and keep the
+world seed private, check effective access and Block `seed` if another
+grant includes it. A Block also removes automatic prefills for that reading.
+Use read-only queries.
+`difficulty` reads the setting and `difficulty hard` changes it.
+
 ### Join by hostname (DNS SRV record)
 
 Since 2.14.0, the template declares the SRV record

@@ -34,10 +34,16 @@ into `BE_PASSWORD`, and `BE_IP` pins the listener to loopback — the agent
 sidecar shares the pod's network namespace and reaches it there, while an
 RCon port that isn't on a public interface can't be brute-forced.
 
-**No Players-tab kick/ban buttons.** BattlEye targets players by *number*
-rather than name, so wiring moderation to the name the list returns would
-risk hitting the wrong player. Quick actions: **Broadcast message**, **Kick
-player** (by BattlEye player number), **Lock server** and **Unlock server**.
+The **Players** tab omits Kick and Ban because a display name cannot
+identify a BattlEye connection. In the Gameplane v0.7 beta, full console
+access (`server.view`, `console.send` and `logs.live`) lets you run
+**Broadcast message**, **Kick player**, **Lock server** and **Unlock
+server** as quick actions on a verified installation. Blocks still apply.
+
+Check the player's current **BattlEye number** before using **Kick player**.
+This shortcut sends that number without a live roster check and stays
+console-only. A primary panel administrator can review and publish other
+eligible actions individually in **Users → Server Role Library → Game Template Roles**.
 
 **No lifecycle stop sequence.** DayZ persists continuously rather than on a
 save command, so a SIGTERM isn't the data-loss risk it is for Minecraft or

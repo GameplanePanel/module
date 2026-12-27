@@ -14,7 +14,13 @@ To list your server in Valve's public server browser, obtain a Game Server Login
 
 ## Console & RCON
 
-Remote management uses standard Source RCON on port 27015 TCP. The operator injects the password via `SRCDS_RCONPW`. Console actions include `say` (broadcast), `changelevel` (map change), and `mp_restartgame` (restart round).
+Remote management uses standard Source RCON on port 27015 TCP. The operator injects the password via `SRCDS_RCONPW`. Authorized console users can issue `say` (broadcast), `changelevel` (map change) and `mp_restartgame` (restart round).
+
+In the Gameplane v0.7 beta, full console access (`server.view`, `console.send` and `logs.live`) lets you run all valid quick actions from this verified module. Blocks still apply.
+
+For narrower access, only the exact `broadcast` definition has a bundled review. Grant `server.view` and `actions.run` for that definition to allow broadcasts without granting console access, map changes or round restarts.
+
+A primary panel administrator can review and publish other eligible actions individually in **Users → Server Role Library → Game Template Roles**. Assign each published permission separately to a custom role or server member.
 
 The server stops cleanly by issuing the `quit` command before container shutdown.
 
