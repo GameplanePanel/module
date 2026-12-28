@@ -21,16 +21,57 @@ Valve's matchmaking/server-browser network. Generate one at
 
 ## Console & RCON
 
-RCON is classic Source RCON on TCP 27015 (the game port, as a separate TCP
-listener). The operator generates a password and injects it as `CS2_RCONPW`
-— the Console tab, Broadcast action, and Stop button all use it (no
-`consoleMode` override — it defaults to `rcon` since RCON is configured).
+The Console tab and graceful stop use Source RCON on TCP 27015, a
+separate listener on the game port. The operator generates the password
+and injects it as `CS2_RCONPW`. The console mode defaults to `rcon`.
+In the Gameplane v0.7 beta, full console access (`server.view`,
+`console.send` and `logs.live`) lets you run all valid quick actions on
+a verified installation of this module, including Broadcast. Blocks
+still apply.
 
 `quit` runs before the pod is scaled down, exiting immediately. CS2 keeps
 no persistent world state, so there's nothing to save — using
 `sv_shutdown` instead would make every stop wait for the current (and any
 queued) match to finish, blocking the operator for the full
 `stopGracePeriodSeconds` on every single stop for no benefit.
+
+## Match referee access
+
+For CS2 1.3.0, upgrade the GameTemplate CRD and operator to Gameplane
+0.7.0-beta.1 or later before installing the bundle. A primary panel
+administrator reviews the template declarations for delegation.
+Installation alone assigns no roles.
+
+Review who will gain access before approving. Approval grants the
+`pause-match` and `unpause-match` actions to holders of the server
+Administrator role on matching servers. The Power User recommendation
+requires separate activation. Existing console access works independently
+of that recommendation.
+
+Assign **Match referee** on a server to let a person see its status,
+pause the match and resume it. The role grants `server.view` and the
+two reviewed `actions.run` permissions. It gives no raw console access.
+Delegating Broadcast requires a separate reviewed grant.
+
+**Upgrading an earlier beta installation.** If you assigned
+`quick:pause-match` or `quick:unpause-match`, check which servers now
+use CS2 1.3.0. On those servers, review `pause` and `resume` in
+**Users → Server Role Library → Game Template Roles**. The earlier
+selections do not carry over. Update custom roles and direct memberships
+that still need these permissions. Check each person's effective access,
+including any Blocks, before and after the change.
+
+## Delegate a round restart
+
+Approving the declared permissions does not publish additional quick
+actions. A primary panel administrator can review `quick:restart-round`
+in **Users → Server Role Library → Game Template Roles** and publish it individually. The command
+`mp_restartgame {{.Params.seconds}}` restarts the round after the specified
+number of seconds. It defaults to one second.
+
+Assign the published permission to a custom role or server member with
+`server.view`. Pause and resume use the module's explicit permissions and
+do not appear again as quick action suggestions.
 
 ## Mods (Metamod / CounterStrikeSharp)
 

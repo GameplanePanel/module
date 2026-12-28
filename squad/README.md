@@ -10,7 +10,13 @@ kubectl apply -f modules/squad/template.yaml
 
 ## Console & RCON
 
-Remote management uses standard Source RCON on port 21114 TCP. The operator injects the password via `RCON_PASSWORD`. Console actions include `AdminBroadcast` (announcement), `AdminChangeLayer` (map change), and `AdminKick` (moderation).
+Remote management uses standard Source RCON on port 21114 TCP. The operator injects the password via `RCON_PASSWORD`. Authorized console users can issue `AdminBroadcast` (announcement), `AdminChangeLayer` (map change) and `AdminKick` (moderation).
+
+In the Gameplane v0.7 beta, full console access (`server.view`, `console.send` and `logs.live`) lets you run this verified module's quick actions without separate grants. Blocks still apply.
+
+The native `AdminKick` shortcut remains console-only. Check the target in the game before acting because this command skips the live roster check.
+
+For narrower access, a primary panel administrator can publish eligible actions individually in **Users → Server Role Library → Game Template Roles**. Assign each reviewed permission to a custom role or server member with `server.view` and its prerequisites.
 
 Gameplay is match-based, and server shutdown does not require a pre-shutdown save command.
 

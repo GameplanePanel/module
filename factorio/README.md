@@ -43,6 +43,17 @@ port 27015, `rcon.passwordFile`). The Console tab attaches to **container
 stdin** (pty). RCON powers the players list and the actions: save game, kick,
 ban, unban and mute.
 
+On the v0.7 beta, a primary panel administrator can publish **Kick player**
+(`quick:kick-player`) under **Users → Server Role Library → Game Template Roles**.
+Assign the reviewed action with `server.view`, `players.kick` and
+`players.roster`. A delegate who shares it needs those permissions too.
+Gameplane checks the online roster again before sending a delegated kick.
+If the server cannot verify the player, the kick is unavailable.
+
+Full console access lets you run all five installed shortcuts and see
+the live game replies. Check the player name before using one. A Block on
+Kick also stops the Kick shortcut.
+
 - No quiesce. Factorio **autosaves** (interval is a wizard field) and **saves
   on graceful shutdown**, and the stop sequence runs `/server-save`.
 
