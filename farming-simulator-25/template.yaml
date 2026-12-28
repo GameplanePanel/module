@@ -17,7 +17,7 @@ metadata:
 spec:
   displayName: Farming Simulator 25
   game: farming-simulator-25
-  version: 1.0.2
+  version: 1.0.3
   categories: [Simulation, Agriculture, Co-op]
   accentColor: "#84cc16"
   description: |
@@ -25,7 +25,7 @@ spec:
     an integrated web management portal. Remote control and state management
     use the web portal REST API.
 
-  image: ghcr.io/gameplanepanel/gameplane/farming-simulator-25:latest@sha256:a173f8652815b8945fc112485f841762545c7cddd143235cf837f22ec22cb106
+  image: ghcr.io/gameplanepanel/gameplane/farming-simulator-25:latest@sha256:810ebb2ee1eb22edb48e1088dcb76cae73ff9341513e5d19ecc67585a2164b3a
 
   env:
     - name: HOME

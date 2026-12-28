@@ -44,7 +44,7 @@ metadata:
 spec:
   displayName: 7 Days to Die
   game: 7-days-to-die
-  version: 2.1.1
+  version: 2.1.2
   categories: [Survival, Horror, Co-op, Shooter]
   accentColor: "#8b0000"
   description: |
@@ -56,7 +56,7 @@ spec:
     Gameplane's single data volume can't all cover at once, and world
     persistence was the fix this template needed.
 
-  image: vinanrra/7dtd-server:latest@sha256:85c3d49bba71564e62b91dda75e9889a540b8583d27e568691e04c587280835f
+  image: vinanrra/7dtd-server:latest@sha256:53c719bd0b439f010be31b7bbf0665ab402ea09314f49794c0ae636475b6b19e
 
   versions:
     - id: v0-10-0
