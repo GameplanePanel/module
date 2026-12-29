@@ -2,7 +2,7 @@
 apiVersion: gameplane.local/module/v1
 name: ark-survival-evolved
 displayName: "ARK: Survival Evolved"
-version: 2.0.4
+version: 2.0.5
 game: ark-survival-evolved
 categories: [Survival, Open World, Multiplayer, Dinosaurs]
 summary: "ARK: Survival Evolved with Source RCON, cluster travel, and persistent worlds. For 1.x upgrades, stop and back up first. Move 1.0 saves to /app/server/ShooterGame/Saved or the 1.1 install to /app/server, and transfers to /cluster."

@@ -17,7 +17,7 @@ metadata:
 spec:
   displayName: Euro Truck Simulator 2
   game: euro-truck-simulator-2
-  version: 1.0.2
+  version: 1.0.3
   categories: [Simulation, Driving, Multiplayer]
   accentColor: "#3b82f6"
   description: |
@@ -26,7 +26,7 @@ spec:
     1948160) is installed into the `/data` volume at start; the convoy profile
     persists under `/data/profile`.
 
-  image: ghcr.io/gameplanepanel/gameplane/euro-truck-simulator-2:latest@sha256:e203deeb8f2c35b6787b08f15adcab0c84fe6f96bacea081d0af6d9bfec5dd34
+  image: ghcr.io/gameplanepanel/gameplane/euro-truck-simulator-2:latest@sha256:6f3247527d09fbf1d4e047aae7e9afec37db9b100b988d895a16c75787ec046e
 
   env:
     - name: GP_DATA_DIR

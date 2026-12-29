@@ -2,7 +2,7 @@
 apiVersion: gameplane.local/module/v1
 name: farming-simulator-25
 displayName: Farming Simulator 25
-version: 1.0.2
+version: 1.0.3
 game: farming-simulator-25
 categories: [Simulation, Agriculture, Co-op]
 summary: Farming Simulator 25 dedicated server with headless Wine runtime, single-pod web management portal supervision, and REST administration.
