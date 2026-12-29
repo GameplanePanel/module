@@ -98,7 +98,7 @@ Config-path override: the `-DedicatedServer <path/to/config.json>` flag sets the
 
 - **Readiness signal** (Claim 4, resolved): the log line `[DedicatedServerManager] Waiting for Players before loading next map` appears about 3.9 s after startup and marks the point the server accepts connections.
 - **Probes in template**: all three probes (startup, readiness, liveness) are exec probes running `timeout 2 nc -z 127.0.0.1 7779`. They check the remote-command port, not the log line.
-- **Observed defect (2026-10-11): the probes cannot succeed.** The game image has `timeout` but no `nc`. Every probe fails with `timeout: failed to execute process: No such file or directory`. On kubelab the pod stayed `1/2` (agent ready, game container never `started`), the GameServer stayed in phase `Starting`, and kubelet restarted the game container once the startup budget ran out (about 20 minutes). The server itself ran normally throughout and answered on 7779. The log marker above did appear. Fixing this needs a template or image change (for example a probe that does not depend on `nc`); none was made here.
+- **Observed defect (2026-10-11): the probes cannot succeed.** The game image has `timeout` but no `nc`. Every probe fails with `timeout: failed to execute process: No such file or directory`. On the test cluster the pod stayed `1/2` (agent ready, game container never `started`), the GameServer stayed in phase `Starting`, and kubelet restarted the game container once the startup budget ran out (about 20 minutes). The server itself ran normally throughout and answered on 7779. The log marker above did appear. Fixing this needs a template or image change (for example a probe that does not depend on `nc`); none was made here.
 - **Why not tcpSocket**: the server binds `127.0.0.1:7779` only. Kubelet tcpSocket probes connect from the node to the pod IP, so they cannot reach a loopback-only socket. Exec probes run inside the pod and avoid this.
 - **Startup budget**: first boot downloads about 891 MB. `initialDelaySeconds` 30, `periodSeconds` 15, `failureThreshold` 80 give about 20 minutes.
 - **Liveness**: `periodSeconds` 30, `failureThreshold` 5.
@@ -189,7 +189,7 @@ Other registered commands (not declared as actions): `update-ready`, `reload-con
 
 ### Config validation matrix (2026-10-11, T128)
 
-Run on kubelab against a server from the repo template (minus `spec.rcon.authentication`, which the cluster's older CRD rejects). One GameServer per case; `status.phase` and the `Ready` condition read back.
+Run on the test cluster against a server from the repo template (minus `spec.rcon.authentication`, which the cluster's older CRD rejects). One GameServer per case; `status.phase` and the `Ready` condition read back.
 
 | `spec.config` | Result |
 |---|---|
