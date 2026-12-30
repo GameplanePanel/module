@@ -43,7 +43,7 @@ port 27015, `rcon.passwordFile`). The Console tab attaches to **container
 stdin** (pty). RCON powers the players list and the actions: save game, kick,
 ban, unban and mute.
 
-On the v0.7 beta, a primary panel administrator can publish **Kick player**
+On Gameplane 0.7 or later, a primary panel administrator can publish **Kick player**
 (`quick:kick-player`) under **Users → Server Role Library → Game Template Roles**.
 Assign the reviewed action with `server.view`, `players.kick` and
 `players.roster`. A delegate who shares it needs those permissions too.

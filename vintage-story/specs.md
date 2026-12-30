@@ -36,7 +36,7 @@
 ## 5. Administration & Remote Console
 
 - **Console**: Source RCON on 42425 from the VintageRCon mod; the operator injects the password through `VS_RCON_SERVER_CFG_PASSWORD`. The port listens on 127.0.0.1 only, which the agent in the same pod can reach, so it is not declared.
-- **Player count.** The template has no automatic player query. The v0.7 beta can return an anonymous count on demand through the [delegated Server stats action](README.md#console-and-players). It requires the published `server-stats` grant, `server.view` and `players.count`. The panel verifies the argument-free `stats` command over Source RCON and withholds the raw reply.
+- **Player count.** The template has no automatic player query. Gameplane 0.7 or later can return an anonymous count on demand through the [delegated Server stats action](README.md#console-and-players). It requires the published `server-stats` grant, `server.view` and `players.count`. The panel verifies the argument-free `stats` command over Source RCON and withholds the raw reply.
 - **Actions**: Broadcast message, Save world, List players, Set time, Kick player, Make operator, Server stats.
 
 ---

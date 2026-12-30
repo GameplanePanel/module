@@ -5,7 +5,7 @@
 - **Game**: Nuclear Option (Unity, multiplayer tactical team-based game)
 - **Module Slug**: `nuclear-option`
 - **Role**: Dedicated server module package for Gameplane.
-- **Source of verified facts**: `specs/002-nuclear-option-ip-pool/spec.md` (Verification Required Before Implementation, Claims 1-5) and `specs/002-nuclear-option-ip-pool/contracts/nuclear-option-remote-command.md`, both checked against a live server on 2026-08-22. Items not covered by that evidence are marked **UNVERIFIED**.
+- **Source of verified facts**: `specs/done_002-nuclear-option-ip-pool/spec.md` (Verification Required Before Implementation, Claims 1-5) and `specs/done_002-nuclear-option-ip-pool/contracts/nuclear-option-remote-command.md`, both checked against a live server on 2026-08-22. Items not covered by that evidence are marked **UNVERIFIED**.
 
 ---
 
@@ -208,7 +208,7 @@ All seven invalid cases were rejected by the operator before any pod was created
 
 ## 13. References & Upstream Documentation
 
-- Remote-command contract: `specs/002-nuclear-option-ip-pool/contracts/nuclear-option-remote-command.md` (publisher documentation, Shockfront Studios Nuclear Option Server Tools).
-- Feature spec: `specs/002-nuclear-option-ip-pool/spec.md`.
+- Remote-command contract: `specs/done_002-nuclear-option-ip-pool/contracts/nuclear-option-remote-command.md` (publisher documentation, Shockfront Studios Nuclear Option Server Tools).
+- Feature spec: `specs/done_002-nuclear-option-ip-pool/spec.md`.
 - Agent parser: `agent/internal/rcon/nuclearoption.go`.
 - Game homepage: https://www.nuclearoption.com/

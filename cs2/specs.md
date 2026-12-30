@@ -50,7 +50,7 @@ Declared ports under `spec.ports`:
 - **Authentication**: Password supplied via `spec.rcon.passwordEnv: CS2_RCONPW`.
 - **Command Support**: Standard Valve Source RCON console commands (e.g., `say`, `mp_restartgame`, `changelevel`, `exec`, `bot_add`, `bot_kick`).
 - **Match referee** (`match-referee`) combines `server.view` with `actions.run` limited to `pause-match` and `unpause-match`. Approval adds pause and resume to the server Administrator role. The Power User recommendation needs separate activation. The referee role needs an assignment.
-- **Full console access** (`server.view`, `console.send` and `logs.live`) independently permits all valid quick actions from the verified installed module in the Gameplane v0.7 beta. Explicit Blocks still apply.
+- **Full console access** (`server.view`, `console.send` and `logs.live`) independently permits all valid quick actions from the verified installed module in Gameplane 0.7 or later. Explicit Blocks still apply.
 - **Individual delegation** offers eligible additional actions such as `quick:restart-round` separately from the declared permissions. It uses `actions.run` with `actionId: restart-round`. Publishing it gives no access until assignment. Explicit `pause` and `resume` permissions take precedence over suggestions for those buttons.
 - **Earlier beta assignments** of `quick:pause-match` and `quick:unpause-match` cannot authorize `pause` and `resume`. Review the new IDs and update affected custom roles or memberships when a server moves to this template.
 
@@ -60,7 +60,7 @@ Declared ports under `spec.ports`:
 
 - **Modding Framework**: Metamod:Source and CounterStrikeSharp (CoreCLR)
 - **Mod Directory Path**: `game/csgo/addons` (extensions: `.dll`, `.so`)
-- **Workshop Synchronization**: Steam Workshop collections configured via `CS2_HOST_WORKSHOP_COLLECTION` and downloaded natively by `srcds` at startup.
+- **Workshop Synchronization**: Steam Workshop collections configured via `CS2_HOST_WORKSHOP_COLLECTION` and downloaded natively by `srcds` at startup. The Modpacks tab (`steam` provider, `modpacks.refEnv`) sets the same variable.
 
 ---
 
