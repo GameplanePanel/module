@@ -24,7 +24,7 @@ Valve's matchmaking/server-browser network. Generate one at
 The Console tab and graceful stop use Source RCON on TCP 27015, a
 separate listener on the game port. The operator generates the password
 and injects it as `CS2_RCONPW`. The console mode defaults to `rcon`.
-In the Gameplane v0.7 beta, full console access (`server.view`,
+In Gameplane 0.7 or later, full console access (`server.view`,
 `console.send` and `logs.live`) lets you run all valid quick actions on
 a verified installation of this module, including Broadcast. Blocks
 still apply.
@@ -37,8 +37,8 @@ queued) match to finish, blocking the operator for the full
 
 ## Match referee access
 
-For CS2 1.3.0, upgrade the GameTemplate CRD and operator to Gameplane
-0.7.0-beta.1 or later before installing the bundle. A primary panel
+For CS2 module 1.3.0 or later, upgrade the GameTemplate CRD and operator to Gameplane
+0.7.0 or later before installing the bundle. A primary panel
 administrator reviews the template declarations for delegation.
 Installation alone assigns no roles.
 
@@ -55,7 +55,7 @@ Delegating Broadcast requires a separate reviewed grant.
 
 **Upgrading an earlier beta installation.** If you assigned
 `quick:pause-match` or `quick:unpause-match`, check which servers now
-use CS2 1.3.0. On those servers, review `pause` and `resume` in
+use CS2 1.3.0 or later. On those servers, review `pause` and `resume` in
 **Users → Server Role Library → Game Template Roles**. The earlier
 selections do not carry over. Update custom roles and direct memberships
 that still need these permissions. Check each person's effective access,
@@ -96,6 +96,12 @@ then on.
 Workshop collection or single map on start. Workshop support on this image
 is documented as experimental — there is no separate auth-key field; if a
 map fails to download, check the Logs tab for the image's own diagnostics.
+
+In Gameplane 0.7.0 or later you can also install a collection from the
+**Modpacks** tab, which sets `CS2_HOST_WORKSHOP_COLLECTION` for you. Clear
+**Workshop Collection ID** in the game configuration first, or the install is
+refused. See
+[Workshop collections](https://github.com/GameplanePanel/Gameplane/blob/master/docs/modpacks.md#workshop-collections-for-counter-strike-2).
 
 ## GOTV / SourceTV
 

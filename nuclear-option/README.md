@@ -82,5 +82,5 @@ Backups capture the entire `/data` volume, so the game config and the ban list (
 
 ## Version
 
-- **Module version**: 1.1.3
+- **Module version**: see [`module.yaml`](module.yaml)
 - **Requires Gameplane**: ≥ 0.4.1

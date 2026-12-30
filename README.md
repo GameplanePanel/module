@@ -31,6 +31,20 @@ upgrade those templates, set `spec.nodeSelector` on the affected GameServers
 to include `kubernetes.io/arch: amd64` and ensure the selected worker can mount
 the game's persistent volumes.
 
+## Restricted workloads
+
+Gameplane enforces restricted workloads by default
+(`podSecurity.enforceRestricted: true`). It then starts a server only when
+`security.runAsUser` and `security.fsGroup` are positive. These templates do not
+set both: 7 Days to Die, ARK: Survival Evolved, Arma Reforger, Conan Exiles,
+Core Keeper, DayZ, Don't Starve Together, Enshrouded, Factorio, Garry's Mod,
+Minecraft Bedrock, Palworld, Rust, Satisfactory, Terraria, tModLoader,
+Unturned, V Rising, Valheim and Vintage Story. If the image works as that user, set
+`spec.security.runAsUser.value` and `spec.security.fsGroup.value` on the
+GameServer. Otherwise an administrator must set
+`podSecurity.enforceRestricted: false`. See the Gameplane
+[security guide](https://github.com/GameplanePanel/Gameplane/blob/master/docs/security.md).
+
 ## Translations
 
 A module can ship translations in `<name>/locales/<tag>.json` (flat JSON,
