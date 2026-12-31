@@ -4,7 +4,7 @@
 
 - **Game**: Minecraft: Java Edition
 - **Module Slug**: `minecraft-java`
-- **Version**: 2.16.2 (minimum Gameplane 0.5.0)
+- **Version**: see [`module.yaml`](module.yaml) (minimum Gameplane 0.5.0)
 - **Role**: GameTemplate for Minecraft Java servers, backed by the community `itzg/minecraft-server` image.
 
 ---

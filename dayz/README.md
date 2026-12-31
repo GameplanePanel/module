@@ -35,7 +35,7 @@ sidecar shares the pod's network namespace and reaches it there, while an
 RCon port that isn't on a public interface can't be brute-forced.
 
 The **Players** tab omits Kick and Ban because a display name cannot
-identify a BattlEye connection. In the Gameplane v0.7 beta, full console
+identify a BattlEye connection. In Gameplane 0.7 or later, full console
 access (`server.view`, `console.send` and `logs.live`) lets you run
 **Broadcast message**, **Kick player**, **Lock server** and **Unlock
 server** as quick actions on a verified installation. Blocks still apply.

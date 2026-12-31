@@ -43,7 +43,7 @@ tab lists, and Gameplane only carries one value through that pipeline — so
 a kick/ban button here would target the wrong (or no) account. Use the
 in-game admin commands, or the REST API directly, for kick/ban.
 
-In the Gameplane v0.7 beta, full console access (`server.view`,
+In Gameplane 0.7 or later, full console access (`server.view`,
 `console.send` and `logs.live`) lets you run **Broadcast message**,
 **Save world** and **Announce restart** on a verified installation of
 this module. Blocks still apply.
@@ -62,7 +62,7 @@ reading. Missing data, failed authentication and stale responses leave the
 numeric series absent. The module sets no universal frame-rate threshold.
 [Palworld REST metrics](https://docs.palworldgame.com/api/rest-api/metrics/)
 
-In the Gameplane v0.7 beta, grant `metrics.view` for `server-fps` to
+In Gameplane 0.7 or later, grant `metrics.view` for `server-fps` to
 show this reading. Keep the bundled extraction rule for FPS alone.
 Palworld returns player counts in the same reply, so other extraction
 rules for the `metrics` command also require `players.count`.

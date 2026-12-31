@@ -23,7 +23,7 @@ The mod also starts a small web console with a default password. The template
 binds it to the container's own loopback address, so nobody outside the pod
 can reach it.
 
-On the v0.7 beta, a primary panel administrator can publish **Server stats**
+On Gameplane 0.7 or later, a primary panel administrator can publish **Server stats**
 (`quick:server-stats`) in **Users → Server Role Library → Game Template Roles**.
 Assign that action with `server.view` and `players.count` to let someone
 check how many players are online. Gameplane returns just the count and

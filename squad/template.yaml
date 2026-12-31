@@ -16,7 +16,7 @@ metadata:
 spec:
   displayName: Squad
   game: squad
-  version: 1.1.3
+  version: 1.1.4
   requiredNodeArchitecture: amd64
   categories: [Shooter, Tactical, Military, Multiplayer]
   accentColor: "#2d3748"
@@ -26,12 +26,12 @@ spec:
     The whole game install lives on the `/data` volume, so server configuration
     (`/data/SquadGame/ServerConfig`) and match logs persist there.
 
-  image: ghcr.io/gameplanepanel/gameplane/squad:latest@sha256:22bbb370178d7c69897941e7f8e68e15913c12c20e9cb64c39655c4f5b62283e
+  image: ghcr.io/gameplanepanel/gameplane/squad:latest@sha256:727a6e87f22d4658c7922fed39d80e378472a4bea903e9db490a6b3f9d2f3d79
 
   versions:
     - id: latest
       displayName: "Latest (UE4)"
-      image: ghcr.io/gameplanepanel/gameplane/squad:latest@sha256:22bbb370178d7c69897941e7f8e68e15913c12c20e9cb64c39655c4f5b62283e
+      image: ghcr.io/gameplanepanel/gameplane/squad:latest@sha256:727a6e87f22d4658c7922fed39d80e378472a4bea903e9db490a6b3f9d2f3d79
       default: true
 
   security:

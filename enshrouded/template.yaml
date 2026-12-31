@@ -8,11 +8,11 @@ metadata:
 spec:
   displayName: Enshrouded
   game: enshrouded
-  version: 1.1.1
+  version: 1.1.2
   categories: [Survival, Co-op, Building, Adventure]
   accentColor: "#2a4b7c"
   description: Enshrouded dedicated server.
-  image: mornedhels/enshrouded-server:latest@sha256:160d469d7a2dbed3a8dac2b1904df387302bfa0f524a26344582e1b76ca46fe4
+  image: mornedhels/enshrouded-server:latest@sha256:c46293faed2563989e9f216687f79e5affc93f1453dffc093e82d39b109bfa94
 
   versions:
     - id: 1-8-1

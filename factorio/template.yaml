@@ -29,7 +29,7 @@ spec:
   displayName: Factorio (Headless)
   game: factorio
   # Kept in lockstep with module.yaml's bundle version.
-  version: 1.1.3
+  version: 1.1.4
   categories: [Simulation, Building, Sandbox, Modded, Co-op]
   # Brand color the dashboard tints this game's icon/accents with.
   accentColor: "#e39827"
@@ -43,7 +43,7 @@ spec:
 
   # Fallback image when a server selects no version. versions[] below is the
   # authoritative source for the wizard's picker.
-  image: factoriotools/factorio:stable@sha256:edf9f40a4b5fbd549a577448ad4fc9f44a0b0c01087bfd090a327ab9e8b08384
+  image: factoriotools/factorio:stable@sha256:0c4bba99edee394dd026fa1518f56a2496c3048b23b7b5885d7b9858a5104c7c
 
   env:
     # Load the newest save on boot (the entrypoint generates one on first
@@ -94,7 +94,7 @@ spec:
   versions:
     - id: stable
       displayName: "Stable channel"
-      image: factoriotools/factorio:stable@sha256:edf9f40a4b5fbd549a577448ad4fc9f44a0b0c01087bfd090a327ab9e8b08384
+      image: factoriotools/factorio:stable@sha256:0c4bba99edee394dd026fa1518f56a2496c3048b23b7b5885d7b9858a5104c7c
       loader: native
       default: true
     - id: latest

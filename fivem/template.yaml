@@ -17,7 +17,7 @@ metadata:
 spec:
   displayName: FiveM
   game: fivem
-  version: 1.0.2
+  version: 1.0.3
   categories: [Roleplay, Multiplayer, Sandbox]
   accentColor: "#ea580c"
   description: |
@@ -25,7 +25,7 @@ spec:
     database supervision. Remote console and commands operate via txAdmin's
     REST API.
 
-  image: ghcr.io/gameplanepanel/gameplane/fivem:latest@sha256:7d39972dce056bf3184e90ac3179f9ee5ccce39ed52d39652592d0536fcb3dc6
+  image: ghcr.io/gameplanepanel/gameplane/fivem:latest@sha256:238dc09f47c544061e36b02912145aeb6f13638f52aae946ad179c0e5c77f945
 
   env:
     - name: HOME

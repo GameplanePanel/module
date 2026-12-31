@@ -28,7 +28,7 @@ spec:
   displayName: Nuclear Option
   game: nuclear-option
   # Kept in lockstep with module.yaml's bundle version.
-  version: 1.1.3
+  version: 1.1.4
   requiredNodeArchitecture: amd64
   categories: [Simulation, PvP]
   # Brand color for the dashboard.
@@ -41,7 +41,7 @@ spec:
 
   # Digest-pinned image; no version catalog needed for this game.
   # Built, published and cosign-signed by Gameplane's images.yaml from images/games/nuclear-option.
-  image: ghcr.io/gameplanepanel/gameplane/nuclear-option:latest@sha256:b43ed679b628c457ecb5d467c3e6079f827a7c61c8d38e252cd169d244bfa063
+  image: ghcr.io/gameplanepanel/gameplane/nuclear-option:latest@sha256:ff3c34c06757176781a9263bf2455a6982c86bddef2e22e47b5d2e5132e24398
 
   # REQUIRED. The image runs as non-root (uid/gid 10000), so spec.security.runAsUser
   # must be set to match numerically. fsGroup ensures the non-root user can write
