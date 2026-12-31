@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 1.0.0
+    notes: Release notes start with this version.

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 2.4.2
+    date: 2026-12-22
+    notes: The server now gets 120 seconds to save when it is stopped, instead of 30.
+  - version: 2.4.1
+    date: 2026-12-15
+    notes: Refreshed the game server image.
+  - version: 2.4.0
+    date: 2026-11-16
+    notes: The panel shows how many players are on the server, so it can also sleep when nobody plays. This only works while the server is listed publicly, which is the default.
+  - version: 2.3.3
+    notes: Release notes start with this version.

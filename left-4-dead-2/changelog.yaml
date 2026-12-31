@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 1.0.1
+    date: 2026-12-18
+    notes: Removed a second entry for port 27015/UDP. The server list still answers on the game port.
+  - version: 1.0.0
+    notes: Release notes start with this version.

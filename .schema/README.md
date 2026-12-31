@@ -1,7 +1,7 @@
 # Editor schemas for module YAML
 
 JSON Schemas that give editors (VS Code's `redhat.vscode-yaml`, and any
-`yaml-language-server` client) validation and autocomplete for the two YAML
+`yaml-language-server` client) validation and autocomplete for the three YAML
 files in every module — and stop the extension from guessing an unrelated
 schema from its schema store (it used to mis-match `template.yaml` against the
 AWS SAM schema and flag valid fields).
@@ -11,6 +11,7 @@ Each module file opts in with a first-line modeline:
 ```yaml
 # yaml-language-server: $schema=../.schema/gametemplate.schema.json   # template.yaml
 # yaml-language-server: $schema=../.schema/module.schema.json         # module.yaml
+# yaml-language-server: $schema=../.schema/changelog.schema.json      # changelog.yaml
 ```
 
 The relative path resolves whether this repo is opened on its own or as the
@@ -20,6 +21,7 @@ The relative path resolves whether this repo is opened on its own or as the
 | --- | --- | --- |
 | `template.yaml` | `gametemplate.schema.json` | **Generated** from the GameTemplate CRD in the Gameplane repo. Do not hand-edit. |
 | `module.yaml` | `module.schema.json` | Hand-maintained; mirrors `docs/module-authoring.md`. |
+| `changelog.yaml` | `changelog.schema.json` | Hand-maintained; mirrors `docs/module-authoring.md`. |
 
 ## Regenerating `gametemplate.schema.json`
 

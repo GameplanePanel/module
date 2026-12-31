@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 2.0.5
+    date: 2026-12-28
+    notes: Refreshed the game server image.
+  - version: 2.0.4
+    date: 2026-12-21
+    notes: Refreshed the game server image.
+  - version: 2.0.3
+    date: 2026-12-15
+    notes: Refreshed the game server image.
+  - version: 2.0.2
+    date: 2026-11-14
+    notes: This game's image only runs on 64-bit Intel and AMD computers (`amd64`). The server is now placed only on those, so the cluster needs at least one.
+  - version: 2.0.1
+    date: 2026-11-11
+    notes: The server now refuses to start when it finds data in the old 1.x folders, so it cannot create an empty world beside yours. The log then starts with `ARK storage check` and names the folder. Nothing is deleted.
+  - version: 2.0.0
+    date: 2026-11-11
+    important: true
+    notes: |
+      **Coming from 1.x: the world must be moved by hand, or the server does not start with it.** The game now runs on the public image `hermsi/ark-server`, which keeps its files in other folders.
+
+      Before the update:
+
+      1. Stop the server, and every other server of the same cluster.
+      2. Back up its volume, and the volume with the cluster transfers if there is one. Keep both backups until you have checked the world in the game.
+
+      After the update, before you start the server:
+
+      1. Move the old files to their new place on the volume. The old layout differs between 1.0 and 1.1, so follow the guide below.
+      2. In the server's configuration, rename `MAP_NAME` to `SERVER_MAP` and remove `RCON_PASSWORD`.
+      3. Start the server and check the world, the players and the tribes.
+
+      [Full guide: Upgrading from 1.x](https://github.com/GameplanePanel/module/blob/master/ark-survival-evolved/README.md#upgrading-from-1x)
+  - version: 1.1.0
+    notes: Release notes start with this version.

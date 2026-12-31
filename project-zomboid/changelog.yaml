@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 2.0.0
+    date: 2026-12-25
+    important: true
+    notes: |
+      **Copy the world to the volume before you update, or it is lost.** In 1.x the world is only inside the running container. A restart, a stop or this update deletes it, and backups made with 1.x do not contain it.
+
+      Do not stop or restart the server before the copy. Set your namespace and server name first:
+
+      ```sh
+      NS=gameplane-games
+      SERVER=my-server
+      ```
+
+      1. Ask players to leave, then save the world. The answer must be `World saved`.
+
+         ```sh
+         kubectl exec -n "$NS" "$SERVER-0" -c game -- bash -c 'rcon --address "$(hostname -i):27015" --password "$RCON_PASSWORD" save'
+         ```
+
+      2. Copy everything to the volume.
+
+         ```sh
+         kubectl exec -n "$NS" "$SERVER-0" -c game -- cp -a /home/steam/zomboid_data/. /home/steam/Zomboid/
+         ```
+
+      3. Compare both folders. Only `server-console.txt` and files in `Logs/` may differ. If anything else does, repeat steps 1 and 2.
+
+         ```sh
+         kubectl exec -n "$NS" "$SERVER-0" -c game -- diff -rq /home/steam/zomboid_data /home/steam/Zomboid
+         ```
+
+      4. Update right away: anything played after the copy is lost. Keep the same **Server name**, because the world folder is named after it. Join and check the world, then make a new backup.
+
+      This version also makes the console reachable and keeps the game within its memory limit at the first start.
+
+      [Full guide: Upgrading from 1.x](https://github.com/GameplanePanel/module/blob/master/project-zomboid/README.md#upgrading-from-1x)
+  - version: 1.0.6
+    date: 2026-11-10
+    notes: A backup of a running server no longer saves the world by itself.
+  - version: 1.0.5
+    notes: Release notes start with this version.

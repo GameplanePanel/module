@@ -101,6 +101,9 @@ jobs:
       - name: Test validate.py --pin digest and version rewrites
         run: python3 test-validate-py-pin.py
 
+      - name: Test validate.py release note rule and the notes --pin writes
+        run: python3 test-validate-py-changelog.py
+
       - name: Test validate.py reports gp-module findings for unmatched names
         run: python3 test-validate-py-offline-names.py
 

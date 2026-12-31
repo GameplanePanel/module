@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 1.1.4
+    date: 2026-12-28
+    notes: Refreshed the game server image.
+  - version: 1.1.3
+    date: 2026-12-21
+    notes: Refreshed the game server image.
+  - version: 1.1.2
+    date: 2026-12-15
+    notes: Refreshed the game server image.
+  - version: 1.1.1
+    date: 2026-11-14
+    notes: This game's image only runs on 64-bit Intel and AMD computers (`amd64`). The server is now placed only on those, so the cluster needs at least one.
+  - version: 1.1.0
+    notes: Release notes start with this version.

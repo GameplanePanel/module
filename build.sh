@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build.sh — build and push Gameplane module bundles to an OCI registry.
 #
-# Each module lives in <name>/{module.yaml, template.yaml, README.md}
+# Each module lives in <name>/{module.yaml, template.yaml, changelog.yaml, README.md}
 # (an icon.png is pushed too when present, but no official module ships
 # one). This script wraps `oras push` with the Gameplane media types so the
 # operator's pull path can find each layer by its filename annotation.
@@ -31,6 +31,7 @@ MEDIA_METADATA="application/vnd.gameplane.module.metadata.v1+yaml"
 MEDIA_TEMPLATE="application/vnd.gameplane.module.template.v1+yaml"
 MEDIA_README="application/vnd.gameplane.module.readme.v1+md"
 MEDIA_ICON="image/png"
+MEDIA_CHANGELOG="application/vnd.gameplane.module.changelog.v1+yaml"
 MEDIA_LOCALE="application/vnd.gameplane.module.locale.v1+json"
 
 usage() {
@@ -165,6 +166,8 @@ push_one() {
   local layer_args=( "module.yaml:$MEDIA_METADATA" "template.yaml:$MEDIA_TEMPLATE" )
   [[ -f "$dir/README.md" ]] && layer_args+=( "README.md:$MEDIA_README" )
   [[ -f "$dir/icon.png"  ]] && layer_args+=( "icon.png:$MEDIA_ICON"   )
+
+  [[ -f "$dir/changelog.yaml" ]] && layer_args+=( "changelog.yaml:$MEDIA_CHANGELOG" )
 
   # One layer per translation file; the relative path keeps the
   # "locales/<tag>.json" title annotation. en.json is never shipped.

@@ -1,7 +1,7 @@
 # Gameplane modules
 
 OCI game templates for Gameplane. Each `<name>/` folder holds `module.yaml`,
-`template.yaml` and `README.md`, most also `specs.md` and `samples/`, and some
+`template.yaml`, `changelog.yaml` and `README.md`, most also `specs.md` and `samples/`, and some
 `locales/`.
 No module ships an icon. `build.sh push` publishes them; `validate.py`
 preflight-checks them in CI (see `.github/workflows/validate.yml` for every
@@ -13,6 +13,18 @@ custom image only when none works. Default images are pinned by digest:
 module whose pin moved (installs only pick up a changed template when the
 version changes), and the weekly `refresh image pins` workflow opens a PR with
 whatever moved.
+
+## Release notes
+
+`changelog.yaml` holds one note per module version, newest first. The panel shows
+them before someone updates the module. `validate.py` fails when the version in
+`module.yaml` has no note; `--pin` writes the note of an image refresh itself.
+Write for the person who runs the server: what changed for them, in one or two
+sentences. Set `important: true` only when they must do something, or can lose
+data or something that worked. Then say what to do, and whether it is before or
+after the update. Gameplane's
+[module authoring guide](https://github.com/GameplanePanel/Gameplane/blob/master/docs/module-authoring.md)
+has the format.
 
 Use the [Minecraft Proxy module](minecraft-proxy/) to route Minecraft Java
 players to backend servers through Velocity, Waterfall, or BungeeCord.

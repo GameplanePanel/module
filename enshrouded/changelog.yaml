@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 1.1.2
+    date: 2026-12-28
+    notes: Refreshed the game server image.
+  - version: 1.1.1
+    date: 2026-12-22
+    notes: The server now gets 90 seconds to save when it is stopped, instead of 30.
+  - version: 1.1.0
+    date: 2026-12-15
+    notes: Added game version 1.8.1, which is now the default for new servers.
+  - version: 1.0.2
+    notes: Release notes start with this version.

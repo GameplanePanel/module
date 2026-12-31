@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../.schema/changelog.schema.json
+apiVersion: gameplane.local/module-changelog/v1
+releases:
+  - version: 1.0.9
+    date: 2026-11-10
+    notes: A backup of a running server no longer sends **SaveWorld** by itself. Use the **Save World** action first, or stop the server, when the backup must hold the latest state.
+  - version: 1.0.8
+    notes: Release notes start with this version.

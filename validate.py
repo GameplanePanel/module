@@ -100,6 +100,7 @@ import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -1086,6 +1087,8 @@ def rule_template_version_matches_module(spec: dict, module_version: str | None,
     ]
 
 
+CHANGELOG = "changelog.yaml"
+
 LAYOUT_ENFORCED_MODULES = {
     "cs2",
     "palworld",
@@ -1150,6 +1153,42 @@ def rule_directory_layout(module_dir: Path) -> list[Finding]:
         findings.append(Finding(ERROR, "missing-layout-file", "module is missing non-empty samples/ directory"))
 
     return findings
+
+
+def rule_release_note(module_dir: Path) -> list[Finding]:
+    """The version in module.yaml must have an entry in changelog.yaml.
+
+    The panel shows these notes before a module is updated, so a version
+    published without one hides what changed. Scoped like the directory
+    layout rule. The format itself is checked by `gp-module validate`.
+    """
+    if module_dir.name not in LAYOUT_ENFORCED_MODULES and not (module_dir / ".layout-enforced").exists():
+        return []
+    try:
+        module = yaml.safe_load((module_dir / "module.yaml").read_text(encoding="utf-8"))
+        version = str(module["version"])
+    except (OSError, yaml.YAMLError, KeyError, TypeError):
+        return []  # reported by the module.yaml rules
+
+    def missing(why: str) -> list[Finding]:
+        return [
+            Finding(
+                ERROR,
+                "release-note-missing",
+                f"{module_dir.name} {version} has no release note: {why}. "
+                f"Add an entry for {version} at the top of `releases` in changelog.yaml.",
+            )
+        ]
+
+    path = module_dir / CHANGELOG
+    if not path.is_file():
+        return missing("changelog.yaml does not exist")
+    try:
+        releases = yaml.safe_load(path.read_text(encoding="utf-8"))["releases"]
+        noted = {str(entry["version"]) for entry in releases if str(entry.get("notes") or "").strip()}
+    except (yaml.YAMLError, KeyError, TypeError, AttributeError) as exc:
+        return missing(f"changelog.yaml cannot be read ({exc})")
+    return [] if version in noted else missing("changelog.yaml does not name this version")
 
 
 # --------------------------------------------------------------------------
@@ -1320,6 +1359,27 @@ def bump_module_version(module_dir: Path, template_text: str) -> tuple[str, str,
     return module_text, new_template_text, module_old, new
 
 
+def add_refresh_note(text: str, version: str, images: list[str], date: str) -> str:
+    """Put an ordinary note about refreshed images at the top of a changelog.
+
+    Line-based like the rest of --pin, so the notes people wrote stay as they
+    are. Raises ValueError when there is no `releases:` line to add it under.
+    """
+    m = re.search(r"^releases:[ \t]*(?:#[^\r\n]*)?(\r?\n)", text, re.MULTILINE)
+    if m is None:
+        raise ValueError(f"{CHANGELOG} has no `releases:` line to add the release note under")
+    lines = [
+        f"  - version: {version}",
+        f"    date: {date}",
+        "    notes: |",
+        f"      Refreshed the game server image{'s' if len(images) > 1 else ''}:",
+        "",
+        *(f"      - `{image}`" for image in images),
+    ]
+    entry = "".join(line + m.group(1) for line in lines)
+    return text[: m.end()] + entry + text[m.end() :]
+
+
 def pin_templates(module_dirs: list[Path]) -> int:
     """Rewrite each template.yaml's image refs to pinned digests, in place.
 
@@ -1327,6 +1387,7 @@ def pin_templates(module_dirs: list[Path]) -> int:
     and spec.version, because installs only pick up a changed template when the
     version changes. When that bump is not possible nothing is written for the
     module, so a module is never left with new digests under an old version.
+    Its changelog.yaml gets an ordinary note that names the refreshed images.
 
     Deliberately line-based rather than a YAML round-trip: these templates
     carry substantial explanatory comments and deliberate formatting, and
@@ -1345,6 +1406,7 @@ def pin_templates(module_dirs: list[Path]) -> int:
         lines = template_path.read_bytes().decode("utf-8").splitlines(keepends=True)
         out: list[str] = []
         edits: list[str] = []
+        moved: list[str] = []
 
         for line in lines:
             body = line.rstrip("\n")
@@ -1374,10 +1436,20 @@ def pin_templates(module_dirs: list[Path]) -> int:
             newline = f"{prefix}{newref}{suffix}"
             out.append(newline + ("\n" if line.endswith("\n") else ""))
             edits.append(f"    {ref}\n      -> {newref}")
+            moved.append(target)
 
         if edits:
             try:
                 module_text, template_text, old, new = bump_module_version(module_dir, "".join(out))
+                changelog_path = module_dir / CHANGELOG
+                changelog_text = None
+                if changelog_path.is_file():
+                    changelog_text = add_refresh_note(
+                        changelog_path.read_bytes().decode("utf-8"),
+                        new,
+                        list(dict.fromkeys(moved)),
+                        datetime.now(timezone.utc).date().isoformat(),
+                    )
             except ValueError as exc:
                 failures.append(f"{module_dir.name}: {exc}")
                 print(f"== {module_dir.name} == NOT pinned: {exc}")
@@ -1385,6 +1457,8 @@ def pin_templates(module_dirs: list[Path]) -> int:
             # module.yaml first: if the second write fails, a rerun reports the mismatch.
             (module_dir / "module.yaml").write_bytes(module_text.encode("utf-8"))
             template_path.write_bytes(template_text.encode("utf-8"))
+            if changelog_text is not None:
+                changelog_path.write_bytes(changelog_text.encode("utf-8"))
             bumped_modules += 1
             print(f"== {module_dir.name} == ({len(edits)} ref(s) pinned)")
             for e in edits:
@@ -1504,7 +1578,8 @@ Gameplane module validator.
 Options:
   --offline   Run offline static preflight validation via gp-module
   --pin       Resolve and pin image digests in template.yaml, and bump the
-              patch version of each module whose pin moved
+              patch version of each module whose pin moved, with a release
+              note that names the refreshed images
   -h, --help  Show this help message
 """)
         return 0
@@ -1559,7 +1634,8 @@ Options:
             continue
         spec = (doc or {}).get("spec") or {}
 
-        findings = rule_directory_layout(module_dir) + validate_module(spec, cache, module_dir)
+        findings = rule_directory_layout(module_dir) + rule_release_note(module_dir)
+        findings += validate_module(spec, cache, module_dir)
         if module_dir.name in offline_findings:
             findings.extend(offline_findings[module_dir.name])
         print(f"== {module_dir.name} ==")
