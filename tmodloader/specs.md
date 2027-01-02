@@ -34,7 +34,7 @@ Declared ports under `spec.ports`:
 - **Default Sizing**: `4Gi`
 - **Persisted Content**:
   - Generated modded worlds (`Worlds/*.wld`)
-  - Downloaded `.tmod` mod archives (`Mods/`)
+  - Modpacks and their `.tmod` files (`ModPacks/<name>/Mods/`)
   - Server config, mod configs, and banlists
 - **Non-Shadowing Invariant**: Mounted path preserves `/opt/terraria` binary installation and launcher scripts.
 
@@ -53,7 +53,7 @@ Declared ports under `spec.ports`:
 ## 6. Modding & Workshop Integration
 
 - **Modding Framework**: tModLoader Mod System (`.tmod` packages)
-- **Mod Directory Path**: `Mods`
+- **Mod Directory Path**: `ModPacks/vanilla/Mods`
 - **Workshop Synchronization**: Manual install and URL download via Gameplane Mods tab.
 
 ---

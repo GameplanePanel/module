@@ -14,7 +14,7 @@
 - **Base Image**: `ghcr.io/gameplanepanel/gameplane/mount-and-blade-2-bannerlord:latest`. Pinned by digest in `template.yaml`.
 - **Architecture**: `linux/amd64`
 - **Image Source**: Built from `containers/games/mount-and-blade-2-bannerlord/` in the main Gameplane repository on the shared SteamCMD base.
-- **Runtime Model**: Linux-native / Wine .NET 6 TaleWorlds dedicated server binary.
+- **Runtime Model**: TaleWorlds' Windows dedicated server (there is no Linux build), downloaded with SteamCMD and run under Wine.
 - **User & Execution Context**: UID `10000`, GID `10000`, working directory `/data`.
 
 ---
@@ -36,9 +36,9 @@ Declared ports under `spec.ports`:
 - **Default Sizing**: `20Gi`
 - **Persisted Content**:
   - Downloaded server binaries and TaleWorlds modules
-  - Match configuration files (`tdm_config.txt`, `siege_config.txt`)
+  - Server configuration (`Modules/Native/ds_config_gameplane.txt`, rewritten on every start)
   - Server tokens and authentication credentials
-- **Non-Shadowing Invariant**: The volume holds the whole install, so nothing in the image is shadowed (the image ships only SteamCMD and the entrypoint).
+- **Non-Shadowing Invariant**: The volume holds the whole install, so nothing in the image is shadowed (the image ships SteamCMD, Wine, tini and the entrypoint).
 
 ---
 

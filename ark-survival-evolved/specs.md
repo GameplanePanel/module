@@ -79,7 +79,7 @@ Declared ports under `spec.ports`:
 
 ## 8. Key Invariants & Security
 
-- **No runAsUser**: the image must start as root so its entrypoint can drop to `steam`. It therefore cannot run with the operator's restricted workloads enabled.
+- **No runAsUser**: the image must start as root so its entrypoint can drop to `steam`. It therefore cannot run with `podSecurity.enforceRestricted=true`.
 - **Filesystem Permissions**: `spec.security.fsGroup: 1000` gives the dropped `steam` user write access to both volumes.
 - **Image Defaults Overridden in `spec.env`**: `SERVER_PASSWORD=""` (the image default is `YouShallNotPass`), `UPDATE_ON_START=true` (update on every start, as 1.x did), `PRE_UPDATE_BACKUP=false` (Gameplane runs its own backups), and the four port variables.
 

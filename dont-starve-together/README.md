@@ -37,7 +37,7 @@ Mods are managed through the game's Steam Workshop integration. Workshop mod IDs
 | steam1 | 12346 | UDP      | no         | Steam networking  |
 | steam2 | 12347 | UDP      | no         | Steam networking  |
 
-All four ports are required for online servers; LAN-only setups use the game port (10999) only.
+All five ports are required for online servers; LAN-only setups use the game port (10999) only.
 
 ## Storage
 

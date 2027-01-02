@@ -10,7 +10,7 @@ kubectl apply -f modules/the-isle/template.yaml
 
 ## Console & RCON
 
-Remote console access uses Source RCON on TCP port 8888. Set `RCON_PASSWORD` to authenticate. Administrative commands include `save` for triggering immediate world persistence, `announce` for global broadcasts, and `kick` for player moderation.
+Remote console access uses Source RCON on TCP port 8888. The operator injects the password via `RCON_PASSWORD`: it generates one unless you set the **RCON Password** field. Administrative commands include `save` for triggering immediate world persistence, `announce` for global broadcasts, and `kick` for player moderation.
 
 Graceful stop triggers the `save` command prior to container termination.
 

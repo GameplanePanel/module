@@ -33,17 +33,21 @@ the game's persistent volumes.
 
 ## Restricted workloads
 
-Gameplane enforces restricted workloads by default
-(`podSecurity.enforceRestricted: true`). It then starts a server only when
-`security.runAsUser` and `security.fsGroup` are positive. These templates do not
-set both: 7 Days to Die, ARK: Survival Evolved, Arma Reforger, Conan Exiles,
-Core Keeper, DayZ, Don't Starve Together, Enshrouded, Factorio, Garry's Mod,
-Minecraft Bedrock, Palworld, Rust, Satisfactory, Terraria, tModLoader,
-Unturned, V Rising, Valheim and Vintage Story. If the image works as that user, set
+Since Gameplane 0.7.1 the default is `podSecurity.enforceRestricted: auto`.
+These templates set no `security.runAsUser`, so their games run as the image's
+default user, which is often root inside the container: 7 Days to Die, ARK:
+Survival Evolved, Arma Reforger, Conan Exiles, Core Keeper, DayZ, Don't Starve
+Together, Enshrouded, Factorio, Garry's Mod, Minecraft Bedrock, Palworld, Rust,
+Satisfactory, Terraria, tModLoader, Unturned, V Rising, Valheim and Vintage
+Story. The other templates run under the Restricted profile.
+
+With `podSecurity.enforceRestricted: true` (the default in 0.7.0), Gameplane
+refuses the games above unless `security.runAsUser` and `security.fsGroup` are
+both positive. If the image works as that user, set
 `spec.security.runAsUser.value` and `spec.security.fsGroup.value` on the
-GameServer. Otherwise an administrator must set
-`podSecurity.enforceRestricted: false`. See the Gameplane
-[security guide](https://github.com/GameplanePanel/Gameplane/blob/master/docs/security.md).
+GameServer. The Palworld and ARK: Survival Evolved images must start as root,
+so leave their user unset. See the Gameplane
+[security guide](https://github.com/GameplanePanel/Gameplane/blob/master/docs/security.md#pod-security).
 
 ## Translations
 
