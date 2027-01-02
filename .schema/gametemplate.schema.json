@@ -655,6 +655,17 @@
                                   }
                                 ]
                               },
+                              "loaders": {
+                                "description": "Loaders lists the loaders, keys of capabilities.mods.loaders, that can\nrun this provider's packs (e.g. [\"fabric\", \"forge\"]). The Modpacks tab\nis offered only while the active version uses one of them. When empty,\npacks installed as dependency mods fit every declared loader, and packs\ninstalled through RefEnv fit Fabric, Forge, NeoForge and Quilt.",
+                                "items": {
+                                  "maxLength": 64,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "maxItems": 16,
+                                "type": "array",
+                                "x-kubernetes-list-type": "set"
+                              },
                               "missingFilesPath": {
                                 "description": "MissingFilesPath is the file, relative to the data mount, where the\nimage lists files that need a manual download\n(e.g. \"MODS_NEED_DOWNLOAD.txt\").",
                                 "maxLength": 128,
@@ -810,6 +821,39 @@
                   ],
                   "type": "object"
                 },
+                "operators": {
+                  "description": "Operators reads the game's configured operators (admins) from a file\non the data mount, for the Players tab. It needs no console.",
+                  "properties": {
+                    "file": {
+                      "description": "File is the path of the list, relative to the data mount\n(e.g. \"ops.json\"). A missing file means the server has no operators.",
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string",
+                      "x-kubernetes-validations": [
+                        {
+                          "message": "file must be relative to the data mount and must not contain '..'",
+                          "rule": "!self.startsWith('/') && !self.contains('..')"
+                        }
+                      ]
+                    },
+                    "idKey": {
+                      "default": "uuid",
+                      "description": "IDKey is the key that holds the operator's account ID.",
+                      "maxLength": 64,
+                      "type": "string"
+                    },
+                    "nameKey": {
+                      "default": "name",
+                      "description": "NameKey is the key that holds the operator's name.",
+                      "maxLength": 64,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ],
+                  "type": "object"
+                },
                 "query": {
                   "description": "Query reads the online player count from a server query protocol\ninstead of the console, for games with no console that lists players\n(Valheim has no RCON at all). When set, the heartbeat's player count,\nwhich idle sleep relies on, comes from this query. The Players tab's\nlist and moderation still use the console.",
                   "properties": {
@@ -887,6 +931,37 @@
                   },
                   "minItems": 1,
                   "type": "array"
+                },
+                "replies": {
+                  "description": "Replies names the reply that confirms each command above. A backup\npauses saving only when every quiesce and unquiesce command has one:\nwithout a known reply the agent cannot tell a paused game from a\nfailed command, so it reports the game as unsupported and copies the\nfiles live.",
+                  "items": {
+                    "description": "QuiesceReply is the console reply that confirms one quiesce or unquiesce\ncommand.",
+                    "properties": {
+                      "command": {
+                        "description": "Command is the command as written in quiesce or unquiesce.",
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "pattern": {
+                        "description": "Pattern is a case-sensitive regex that must match the whole reply,\nwithout its leading and trailing spaces. A resume command can be\nrepeated, so its pattern also has to accept the reply of a game that\nis already saving (e.g. \"Automatic saving is now enabled|Saving is\nalready turned on\").",
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "command",
+                      "pattern"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 16,
+                  "type": "array",
+                  "x-kubernetes-list-map-keys": [
+                    "command"
+                  ],
+                  "x-kubernetes-list-type": "map"
                 },
                 "unquiesce": {
                   "description": "Unquiesce runs after the snapshot (e.g. [\"save-on\"]).",
@@ -1639,6 +1714,51 @@
           "description": "Image is the default container image (e.g.\n\"itzg/minecraft-server:2025.1.0\"). Used as the fallback when the\nserver selects no version (see Versions) and sets no spec.image\noverride. Can be overridden by GameServer.",
           "minLength": 1,
           "type": "string"
+        },
+        "jvm": {
+          "description": "JVM names the env vars through which the game image takes its Java\nstartup options. The Settings tab then groups the ConfigSchema fields\nthat set them, previews the heap options and rejects an initial heap\nabove the maximum. Set it only when the image turns these envs into\nJava options.",
+          "properties": {
+            "defaultHeap": {
+              "description": "DefaultHeap is the size the image uses when none of these envs is set\n(e.g. \"1G\").",
+              "maxLength": 32,
+              "pattern": "^[0-9]+[kKmMgGtT]?$",
+              "type": "string"
+            },
+            "heapEnv": {
+              "description": "HeapEnv is the env the image reads for each of the two sizes that is\nnot set (e.g. \"MEMORY\").",
+              "maxLength": 253,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+              "type": "string"
+            },
+            "initialHeapEnv": {
+              "description": "InitialHeapEnv takes the initial heap size (e.g. \"INIT_MEMORY\").",
+              "maxLength": 253,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+              "type": "string"
+            },
+            "maximumHeapEnv": {
+              "description": "MaximumHeapEnv takes the maximum heap size (e.g. \"MAX_MEMORY\").",
+              "maxLength": 253,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+              "type": "string"
+            },
+            "optionEnvs": {
+              "description": "OptionEnvs take other Java options (e.g. \"JVM_OPTS\"). Their settings\nare shown in the same group.",
+              "items": {
+                "maxLength": 253,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              "maxItems": 16,
+              "type": "array",
+              "x-kubernetes-list-type": "set"
+            }
+          },
+          "required": [
+            "initialHeapEnv",
+            "maximumHeapEnv"
+          ],
+          "type": "object"
         },
         "logPath": {
           "description": "LogPath is the file holding the game's primary log, as seen from\ninside the pod (e.g. \"/data/logs/latest.log\"). It must live under\nthe shared data volume (Storage.MountPath) so the agent sidecar\ncan tail it for the dashboard's Logs tab. Leave empty for games\nthat only log to stdout \u2014 the Logs tab is then unavailable.",

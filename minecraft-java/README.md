@@ -139,6 +139,13 @@ even before the game has started. Once running, the persistent logfile at
 RCON stays inside the pod network — the Gameplane agent uses it for the
 Console tab, player moderation, backup quiesce, and Overview metrics.
 
+Since 2.17.0 (Gameplane 0.8 or later) the template itself declares what
+Gameplane used to know only for this game: the server replies that prove
+saving is paused during a backup, the Java memory settings, the loaders that
+can run modpacks, and `ops.json` as the operator list. Nothing changes for a
+server. A plugin or language pack that changes the replies of `save-off`,
+`save-all flush` or `save-on` makes a backup with paused saving fail, as before.
+
 In the Gameplane v0.7 beta, grant `metrics.view` separately for the
 Overview readings you want to share. To show `difficulty` and keep the
 world seed private, check effective access and Block `seed` if another
