@@ -10,7 +10,7 @@ kubectl apply -f modules/mount-and-blade-2-bannerlord/template.yaml
 
 ## Server Authentication Token
 
-TaleWorlds requires a dedicated server token to list your server on the official master list. Generate a token inside the game client by opening the console and running `customserver.gettoken`, then configure `SERVER_TOKEN`.
+TaleWorlds requires a dedicated server token. Generate a token inside the game client by opening the console and running `customserver.gettoken`, then configure `SERVER_TOKEN`. Without a token the server does not start: the container idles and prints these steps in the pod log. A token expires after 3 months.
 
 ## Console (PTY)
 

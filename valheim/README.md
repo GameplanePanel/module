@@ -19,7 +19,7 @@ specific image build, set `GameServer.spec.image` (Settings → Image override).
 ## Mod manager
 
 Enable **BepInEx mods** (`BEPINEX`) when creating the server, then manage
-`.dll` plugins from the **Mods** tab. The mod volume mounts at
+plugins from the **Mods** tab, which takes `.zip` packages and extracts them. The mod volume mounts at
 `/config/bepinex/plugins` — its own per-channel PVC, so a public-test mod set
 never leaks into stable. Installs are allowed from Thunderstore and GitHub
 (max 256 MiB), subject to the agent's SSRF guard. Mods only load when
